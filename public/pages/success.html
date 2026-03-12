@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Registration Confirmed | E-Blaze 2K26</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  .success-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h)+30px) 1.5rem 3rem;}
+  .success-card{max-width:560px;width:100%;background:var(--card-bg);border:1px solid var(--border);border-top:3px solid #22a355;animation:fadeUp 0.7s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .success-shimmer{height:3px;background:linear-gradient(90deg,#22a355,var(--gold),#22a355);background-size:200%;animation:shimmer 2s linear infinite;}
+  @keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+  .success-body{padding:2rem 2rem 1.5rem;text-align:center;}
+  .success-icon{font-size:4rem;animation:popIn 0.5s 0.3s ease both;}
+  @keyframes popIn{from{transform:scale(0.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-title{font-family:var(--font-display);font-size:clamp(1.3rem,4vw,1.9rem);font-weight:900;color:#22a355;letter-spacing:2px;margin:0.5rem 0;}
+  .success-sub{font-family:var(--font-body);font-size:0.9rem;color:var(--text-dim);line-height:1.8;margin-bottom:1.5rem;}
+  .details-box{background:rgba(34,163,85,0.04);border:1px solid rgba(34,163,85,0.18);padding:1.2rem 1.5rem;margin:0 1rem 1.5rem;text-align:left;}
+  .detail-row{display:flex;justify-content:space-between;padding:0.45rem 0;border-bottom:1px solid rgba(245,197,24,0.06);font-family:var(--font-body);font-size:0.88rem;flex-wrap:wrap;gap:0.2rem;}
+  .detail-row:last-child{border-bottom:none;}
+  .d-label{color:var(--text-dim);}
+  .d-val{color:#fff;font-weight:600;}
+  .reg-id-badge{font-family:var(--font-display);font-size:1.05rem;font-weight:900;color:var(--gold);background:rgba(245,197,24,0.06);border:1px solid var(--border);padding:0.3rem 1rem;letter-spacing:2px;}
+  .checklist{text-align:left;padding:0 1rem;margin-bottom:1.5rem;}
+  .check-item{display:flex;gap:0.6rem;font-family:var(--font-body);font-size:0.88rem;color:var(--text-dim);padding:0.4rem 0;border-bottom:1px solid rgba(245,197,24,0.05);line-height:1.5;}
+  .check-item:last-child{border-bottom:none;}
+  .ci{color:#22a355;flex-shrink:0;font-weight:700;}
+  .action-btns{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;padding:1rem 1.5rem 1.5rem;}
+  .btn-p{font-family:var(--font-display);font-size:0.82rem;font-weight:700;letter-spacing:2px;color:var(--dark);background:linear-gradient(135deg,var(--gold-light),var(--gold));border:none;padding:0.75rem 1.8rem;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.3s;text-decoration:none;}
+  .btn-p:hover{box-shadow:var(--glow-gold);}
+  .btn-o{font-family:var(--font-display);font-size:0.82rem;font-weight:700;letter-spacing:2px;color:var(--gold);background:transparent;border:1px solid var(--border);padding:0.75rem 1.8rem;cursor:pointer;text-decoration:none;transition:all 0.3s;}
+  .btn-o:hover{border-color:var(--gold);background:rgba(245,197,24,0.05);}
+</style>
+</head>
+<body>
+
+<nav id="navbar" style="background:rgba(5,5,5,0.98);border-bottom:1px solid var(--border);">
+  <div class="nav-brand-left" onclick="location.href='../index.html'">
+    <img src="../assets/eeesa_logo.jpg" alt="EEESA"/>
+    <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
+  </div>
+  <div class="nav-center-group">
+    <div class="nav-logo-center" onclick="location.href='../index.html'">
+      <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze"/>
+      <div class="nav-logo-center-text"><span>E-BLAZE</span> 2K26</div>
+    </div>
+  </div>
+  <div class="nav-brand-right">
+    <div class="nav-brand-right-text"><span class="t1">SVUCE</span><span class="t2">Tirupati</span></div>
+    <img src="../assets/svu_logo.webp" alt="SVU"/>
+  </div>
+</nav>
+
+<div class="success-wrap">
+  <div class="success-card">
+    <div class="success-shimmer"></div>
+    <div class="success-body">
+      <div class="success-icon">🎉</div>
+      <h1 class="success-title">You're In!</h1>
+      <p class="success-sub">
+        Your registration for <strong style="color:var(--gold)">E-Blaze 2K26</strong> is confirmed.<br/>
+        A confirmation email with your <strong style="color:var(--gold)">personal QR entry pass</strong> has been sent to<br/>
+        <strong style="color:#fff" id="conf-email">your email</strong>.
+      </p>
+    </div>
+
+    <div class="details-box">
+      <div class="detail-row"><span class="d-label">Registration ID</span><span class="d-val"><span class="reg-id-badge" id="conf-id">EB26-XXXX</span></span></div>
+      <div class="detail-row"><span class="d-label">Name</span><span class="d-val" id="conf-name">—</span></div>
+      <div class="detail-row"><span class="d-label">Amount Paid</span><span class="d-val" style="color:#22a355" id="conf-fee">₹—</span></div>
+      <div class="detail-row"><span class="d-label">Event Dates</span><span class="d-val">April 4 &amp; 5, 2026</span></div>
+      <div class="detail-row"><span class="d-label">Venue</span><span class="d-val">EEE Dept, SVUCE, Tirupati</span></div>
+    </div>
+
+    <div class="checklist">
+      <div class="check-item"><span class="ci">✔</span>Check your email for the confirmation + QR code entry pass</div>
+      <div class="check-item"><span class="ci">✔</span>Report to the registration desk by 8:30 AM on April 4th</div>
+      <div class="check-item"><span class="ci">✔</span>Show your QR code at the desk for fast check-in</div>
+      <div class="check-item"><span class="ci">✔</span>Carry your college ID card on both days</div>
+      <div class="check-item"><span class="ci">✔</span>Follow <a href="https://www.instagram.com/e_blaze_2k26_" target="_blank" style="color:var(--gold)">@e_blaze_2k26_</a> for schedule &amp; updates</div>
+    </div>
+
+    <div style="text-align:center;padding:0 1.5rem 1.2rem;">
+      <div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--gold);letter-spacing:3px;">
+        ⚡ Igniting Minds. Powering Innovations. ⚡
+      </div>
+    </div>
+
+    <div class="action-btns">
+      <a href="../index.html" class="btn-p">Back to Home</a>
+      <a href="events.html" class="btn-o">View Events</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const p = new URLSearchParams(window.location.search);
+  document.getElementById('conf-id').textContent    = p.get('id')    || 'EB26-XXXX';
+  document.getElementById('conf-name').textContent  = p.get('name')  || '—';
+  document.getElementById('conf-email').textContent = p.get('email') || 'your email';
+  document.getElementById('conf-fee').textContent   = p.get('fee') ? `₹${p.get('fee')}` : '₹—';
+</script>
+</body>
+</html>

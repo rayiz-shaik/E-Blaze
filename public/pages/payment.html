@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Complete Payment | E-Blaze 2K26</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  .payment-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(var(--nav-h) + 30px) 1.5rem 3rem;}
+  .payment-card{max-width:520px;width:100%;background:var(--card-bg);border:1px solid var(--border);border-top:3px solid var(--gold);}
+  .payment-header{padding:1.5rem 2rem;border-bottom:1px solid var(--border);text-align:center;}
+  .payment-header h1{font-family:var(--font-display);font-size:1.3rem;font-weight:900;color:#fff;letter-spacing:2px;}
+  .payment-header p{font-family:var(--font-mono);font-size:0.68rem;color:var(--text-dim);letter-spacing:1.5px;margin-top:0.3rem;}
+  .payment-body{padding:1.5rem 2rem;}
+  .pay-detail-row{display:flex;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid rgba(245,197,24,0.07);font-family:var(--font-body);font-size:0.9rem;}
+  .pay-detail-label{color:var(--text-dim);}
+  .pay-detail-val{color:#fff;font-weight:600;}
+  .amount-box{background:rgba(245,197,24,0.06);border:1px solid var(--border);padding:1rem 1.5rem;text-align:center;margin:1.2rem 0;}
+  .amount-box .label{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim);letter-spacing:2px;}
+  .amount-box .amount{font-family:var(--font-display);font-size:2.5rem;font-weight:900;color:var(--gold);}
+  .upi-box{background:var(--dark3);border:1px solid var(--border);padding:1.2rem;margin:1.2rem 0;text-align:center;}
+  .upi-label{font-family:var(--font-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:2px;margin-bottom:0.5rem;}
+  .upi-id{font-family:var(--font-mono);font-size:1.05rem;color:var(--gold);font-weight:700;letter-spacing:2px;cursor:pointer;transition:color 0.3s;}
+  .upi-id:hover{color:var(--gold-light);}
+  .copy-hint{font-family:var(--font-mono);font-size:0.58rem;color:var(--text-dim);letter-spacing:1px;margin-top:0.3rem;}
+  .qr-box{text-align:center;margin:1.2rem 0;}
+  .qr-box img{width:160px;height:160px;border:3px solid var(--border);padding:8px;background:#fff;}
+  .qr-placeholder{width:160px;height:160px;background:#111;border:2px dashed rgba(245,197,24,0.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;font-family:var(--font-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:1px;margin:0 auto;}
+  .utr-section{margin-top:1.5rem;}
+  .utr-section h3{font-family:var(--font-mono);font-size:0.68rem;color:var(--gold);letter-spacing:2px;margin-bottom:0.8rem;}
+  .steps-list{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.2rem;}
+  .step-item{display:flex;gap:0.6rem;font-family:var(--font-body);font-size:0.85rem;color:var(--text-dim);line-height:1.5;}
+  .step-num{width:22px;height:22px;background:var(--gold);color:var(--dark);font-weight:700;font-size:0.72rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:50%;}
+  .confirm-btn{font-family:var(--font-display);font-size:0.9rem;font-weight:700;letter-spacing:2px;color:var(--dark);background:linear-gradient(135deg,var(--gold-light),var(--gold));border:none;padding:0.85rem 2rem;cursor:pointer;width:100%;clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%);transition:all 0.3s;margin-top:0.5rem;}
+  .confirm-btn:hover{background:linear-gradient(135deg,#fff,var(--gold-light));box-shadow:var(--glow-gold);}
+  .confirm-btn:disabled{opacity:0.55;cursor:not-allowed;}
+  .err-box{display:none;background:rgba(255,80,80,0.07);border:1px solid rgba(255,80,80,0.3);padding:0.8rem 1rem;font-family:var(--font-mono);font-size:0.7rem;color:#ff6b6b;letter-spacing:1px;margin-top:0.8rem;}
+  #copied-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(245,197,24,0.95);color:#000;font-family:var(--font-mono);font-size:0.75rem;font-weight:700;padding:0.5rem 1.3rem;letter-spacing:2px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+
+<nav id="navbar" style="background:rgba(5,5,5,0.98);border-bottom:1px solid var(--border);">
+  <div class="nav-brand-left" onclick="location.href='../index.html'">
+    <img src="../assets/eeesa_logo.jpg" alt="EEESA"/>
+    <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
+  </div>
+  <div class="nav-center-group">
+    <div class="nav-logo-center" onclick="location.href='../index.html'">
+      <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze"/>
+      <div class="nav-logo-center-text"><span>E-BLAZE</span> 2K26</div>
+    </div>
+  </div>
+  <div class="nav-brand-right">
+    <div class="nav-brand-right-text"><span class="t1">SVUCE</span><span class="t2">Tirupati</span></div>
+    <img src="../assets/svu_logo.webp" alt="SVU"/>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-nav-close" id="mobile-close">✕</button>
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="events.html" class="nav-link">Events</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</div>
+
+<div class="payment-wrap">
+  <div class="payment-card">
+    <div class="payment-header">
+      <h1>⚡ Complete Payment</h1>
+      <p>STEP 2 OF 2 · UPI PAYMENT · E-BLAZE 2K26</p>
+    </div>
+    <div class="payment-body">
+
+      <div class="pay-detail-row"><span class="pay-detail-label">Registration ID</span><span class="pay-detail-val" id="disp-id" style="font-family:var(--font-mono);color:var(--gold)">—</span></div>
+      <div class="pay-detail-row"><span class="pay-detail-label">Name</span><span class="pay-detail-val" id="disp-name">—</span></div>
+
+      <div class="amount-box">
+        <div class="label">AMOUNT TO PAY</div>
+        <div class="amount" id="disp-fee">₹—</div>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr-box">
+        <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-dim);letter-spacing:2px;margin-bottom:0.6rem;">SCAN TO PAY</div>
+        <!--
+          ═══════════════════════════════════════════
+          ADD YOUR QR CODE:
+          1. Open PhonePe / Google Pay / Paytm
+          2. Go to your payment QR code
+          3. Screenshot and crop to the QR square only
+          4. Save as: assets/payment_qr.png
+          OR generate one at: https://upilink.in
+          Then uncomment the img tag below:
+          ═══════════════════════════════════════════
+        -->
+        <!-- <img src="../assets/payment_qr.png" alt="UPI QR Code"/> -->
+        <div class="qr-placeholder">
+          <span style="font-size:2rem">📱</span>
+          <span>Add payment_qr.png</span>
+          <span>to assets/ folder</span>
+        </div>
+      </div>
+
+      <!-- UPI ID -->
+      <div class="upi-box">
+        <div class="upi-label">OR PAY USING UPI ID</div>
+        <div class="upi-id" id="disp-upi" onclick="copyUPI()">rayiz3726@axl</div>
+        <div class="copy-hint">👆 Tap to copy UPI ID</div>
+        <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.4rem;" id="disp-upi-name"></div>
+      </div>
+
+      <!-- Steps -->
+      <div class="utr-section">
+        <h3>// HOW TO COMPLETE PAYMENT</h3>
+        <div class="steps-list">
+          <div class="step-item"><span class="step-num">1</span>Open any UPI app (Google Pay, PhonePe, Paytm, BHIM)</div>
+          <div class="step-item"><span class="step-num">2</span>Scan the QR code above OR enter the UPI ID manually</div>
+          <div class="step-item"><span class="step-num">3</span>Pay the exact amount shown above</div>
+          <div class="step-item"><span class="step-num">4</span>Note the <strong style="color:var(--gold)">UTR / Transaction Reference number</strong> from your payment app</div>
+          <div class="step-item"><span class="step-num">5</span>Enter that reference number below and click Confirm</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">UTR / Transaction Reference Number *</label>
+          <input type="text" class="form-input" placeholder="Enter 12-digit UTR or transaction reference" id="utr-input" maxlength="30"/>
+        </div>
+
+        <div class="err-box" id="pay-error"></div>
+
+        <button class="confirm-btn" id="confirm-btn" onclick="confirmPayment()">
+          ✅ CONFIRM PAYMENT
+        </button>
+
+        <p style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);text-align:center;margin-top:0.8rem;line-height:1.7;letter-spacing:0.5px;">
+          After confirmation, you'll receive a confirmation email with your QR entry pass.<br/>
+          Ensure the transaction reference is correct — it is used to verify payment.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="copied-toast">COPIED!</div>
+
+<script src="../js/main.js"></script>
+<script>
+  const API_BASE = 'http://localhost:3000'; // ← Change when deploying
+  const p = new URLSearchParams(window.location.search);
+  const REG_ID  = p.get('id')   || '';
+  const FEE     = p.get('fee')  || '';
+  const NAME    = p.get('name') || '';
+
+  document.getElementById('disp-id').textContent   = REG_ID  || '—';
+  document.getElementById('disp-name').textContent = NAME    || '—';
+  document.getElementById('disp-fee').textContent  = FEE ? `₹${FEE}` : '₹—';
+
+  // Fetch UPI ID from server
+  if (REG_ID) {
+    fetch(`${API_BASE}/api/pay/${REG_ID}`)
+      .then(r => r.json()).then(d => {
+        if (d.success) {
+          document.getElementById('disp-upi').textContent      = d.upiId   || '—';
+          document.getElementById('disp-upi-name').textContent = d.upiName || '';
+          document.getElementById('disp-fee').textContent      = `₹${d.totalFee}`;
+          document.getElementById('disp-name').textContent     = d.name || NAME;
+        }
+      }).catch(() => {
+        document.getElementById('disp-upi').textContent = 'Check with coordinator';
+      });
+  }
+
+  function copyUPI() {
+    const upi = document.getElementById('disp-upi').textContent;
+    if (!upi || upi === 'Loading...' || upi === '—') return;
+    navigator.clipboard.writeText(upi).then(() => {
+      const t = document.getElementById('copied-toast');
+      t.style.opacity = '1'; setTimeout(() => t.style.opacity = '0', 1800);
+    });
+  }
+
+  async function confirmPayment() {
+    const utr = document.getElementById('utr-input').value.trim();
+    const errBox = document.getElementById('pay-error');
+    const btn    = document.getElementById('confirm-btn');
+    errBox.style.display = 'none';
+
+    if (!utr) { errBox.textContent = '⚠️  Please enter your UTR / transaction reference number'; errBox.style.display = 'block'; return; }
+    if (!REG_ID) { errBox.textContent = '⚠️  Invalid registration link — please go back and register again'; errBox.style.display = 'block'; return; }
+
+    btn.textContent = '⏳ Confirming...'; btn.disabled = true;
+
+    try {
+      const resp = await fetch(`${API_BASE}/api/confirm-payment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ registrationId: REG_ID, transactionRef: utr }),
+      });
+      const data = await resp.json();
+
+      if (data.success) {
+        const params = new URLSearchParams({ id: data.registrationId, name: data.name, email: data.email, fee: data.totalFee });
+        window.location.href = `success.html?${params.toString()}`;
+      } else {
+        errBox.textContent = '⚠️  ' + (data.message || 'Confirmation failed. Please contact the coordinators.');
+        errBox.style.display = 'block';
+        btn.textContent = '✅ CONFIRM PAYMENT'; btn.disabled = false;
+      }
+    } catch {
+      errBox.textContent = '⚠️  Network error. Please check connection and try again.';
+      errBox.style.display = 'block';
+      btn.textContent = '✅ CONFIRM PAYMENT'; btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

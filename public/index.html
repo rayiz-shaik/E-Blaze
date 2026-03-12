@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>E-Blaze 2K26 | EEESA × SVUCE</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ════ INTRO ════ -->
+<div id="intro-screen">
+  <canvas id="circuit-canvas"></canvas>
+  <div class="intro-content">
+    <div class="intro-logos-row">
+      <div class="intro-logo-item">
+        <img src="assets/svu_logo.webp" alt="SVU" class="intro-logo-img svu"/>
+        <span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--blue-light);letter-spacing:2px;">SVUCE</span>
+      </div>
+      <div class="intro-logo-divider"></div>
+      <div class="intro-logo-item">
+        <img src="assets/eeesa_logo.jpg" alt="EEESA" class="intro-logo-img"/>
+        <span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--gold);letter-spacing:2px;">EEESA</span>
+      </div>
+    </div>
+    <div class="intro-presents">EEESA Presents</div>
+    <div class="intro-eeesa-name">Electrical &amp; Electronics Engineering Students Association</div>
+    <div class="intro-eeesa-full">Sri Venkateswara University College of Engineering · Tirupati</div>
+    <div class="intro-tagline">Igniting Minds. Powering Innovations.</div>
+    <div class="intro-tagline-sub">E-BLAZE 2K26 · THE GRAND TECH FEST</div>
+    <div class="intro-scroll-hint"><span>SCROLL TO ENTER</span><div class="scroll-arrow"></div></div>
+  </div>
+  <div class="intro-corner tl">EEE</div><div class="intro-corner tr">2K26</div>
+  <div class="intro-corner bl">SVUCE</div><div class="intro-corner br">EEESA</div>
+</div>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <div class="nav-brand-left" onclick="location.href='index.html'">
+    <img src="assets/eeesa_logo.jpg" alt="EEESA"/>
+    <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
+  </div>
+  <div class="nav-center-group">
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="pages/events.html" class="nav-link">Events</a>
+      <a href="pages/workshops.html" class="nav-link">Workshops</a>
+      <a href="pages/gallery.html" class="nav-link">Glimpses</a>
+      <a href="pages/about.html" class="nav-link">About</a>
+      <a href="pages/contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-logo-center" onclick="location.href='index.html'">
+      <img src="assets/eblaze_logo.jpeg" alt="E-Blaze"/>
+      <div class="nav-logo-center-text"><span>E-BLAZE</span> 2K26</div>
+    </div>
+  </div>
+  <a href="pages/register.html" class="nav-reg-btn">Register</a>
+  <div class="nav-brand-right" onclick="window.open('https://www.svuce.edu.in','_blank')">
+    <div class="nav-brand-right-text"><span class="t1">SVUCE</span><span class="t2">Tirupati</span></div>
+    <img src="assets/svu_logo.webp" alt="SVU"/>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-nav-close" id="mobile-close">✕</button>
+  <a href="index.html" class="nav-link active">Home</a>
+  <a href="pages/events.html" class="nav-link">Events</a>
+  <a href="pages/workshops.html" class="nav-link">Workshops</a>
+  <a href="pages/gallery.html" class="nav-link">Glimpses</a>
+  <a href="pages/about.html" class="nav-link">About Us</a>
+  <a href="pages/contact.html" class="nav-link">Contact</a>
+  <a href="pages/register.html" class="nav-reg-btn" style="margin-top:1rem;text-align:center;display:block;">⚡ Register Now</a>
+</div>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-organizer">EEESA · ELECTRICAL &amp; ELECTRONICS ENGINEERING STUDENTS ASSOCIATION · SVUCE</div>
+    <div class="hero-logo-wrap">
+      <img src="assets/eblaze_logo.jpeg" alt="E-Blaze 2K26" class="hero-main-logo"/>
+    </div>
+    <h1 class="hero-title" id="hero-title-glitch">E-BLAZE</h1>
+    <div class="hero-year">2 K 2 6</div>
+    <p class="hero-tagline">The Grand Tech Fest of SVUCE · Where Electrons Meet Innovation</p>
+    <div class="hero-date-badge">
+      <span>📅</span><span>April 4</span><span style="color:var(--text-dim);font-size:0.8em;">&amp;</span><span>April 5, 2026</span>
+    </div>
+    <div class="hero-location">📍 &nbsp;EEE Department @ SVUCE, Tirupati, AP</div>
+    <div class="countdown-wrapper" id="countdown-wrap">
+      <div class="countdown-label">// EVENT COMMENCES IN</div>
+      <div class="countdown-timer">
+        <div class="time-block"><span class="time-num" id="cd-days">00</span><span class="time-label">Days</span></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span class="time-num" id="cd-hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span class="time-num" id="cd-mins">00</span><span class="time-label">Mins</span></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span class="time-num" id="cd-secs">00</span><span class="time-label">Secs</span></div>
+      </div>
+    </div>
+    <div class="event-live-banner" id="event-live-banner">
+      <div class="live-dot"></div><span>⚡ E-BLAZE 2K26 IS LIVE NOW!</span><div class="live-dot"></div>
+    </div>
+    <div class="register-wrap">
+      <a href="pages/register.html" class="register-btn"><span class="btn-glow"></span><span class="btn-text">⚡ REGISTER NOW</span></a>
+      <div class="register-sub">⏳ Limited Spots &nbsp;·&nbsp; Prizes worth ₹30,000+</div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><span>EXPLORE</span><div class="bounce-arrow">↓</div></div>
+</section>
+
+<!-- ════ STATS ════ -->
+<section class="stats-section">
+  <div class="stat-card"><span class="stat-num" data-target="10">0</span><span class="stat-unit">+</span><span class="stat-label">Events</span></div>
+  <div class="stat-card"><span class="stat-num" data-target="3">0</span><span class="stat-unit"></span><span class="stat-label">Workshops</span></div>
+  <div class="stat-card"><span class="stat-num" data-target="500">0</span><span class="stat-unit">+</span><span class="stat-label">Participants</span></div>
+  <div class="stat-card"><span class="stat-num" data-target="30">0</span><span class="stat-unit">K+</span><span class="stat-label">Prize Pool ₹</span></div>
+</section>
+
+<!-- ════ FEATURED EVENTS ════ -->
+<section class="section-events-preview">
+  <div class="section-header">
+    <div class="section-tag">// COMPETITIONS</div>
+    <h2 class="section-title">Featured <span class="highlight">Events</span></h2>
+  </div>
+  <div class="events-grid">
+    <div class="event-card" data-category="Technical">
+      <div class="event-icon">🔍</div>
+      <div class="event-name">Tech Hunt</div>
+      <div class="event-desc">Hunt hidden circuit elements across labs and specified areas. Speed + EEE knowledge = victory.</div>
+    </div>
+    <div class="event-card" data-category="Technical">
+      <div class="event-icon">⚙️</div>
+      <div class="event-name">Fly Wheels</div>
+      <div class="event-desc">Design and build something that functions on wheels. Engineering creativity meets real-world mechanics.</div>
+    </div>
+    <div class="event-card" data-category="Technical">
+      <div class="event-icon">💻</div>
+      <div class="event-name">Code Craft Fusion</div>
+      <div class="event-desc">Create something innovative using programming. Where code meets engineering in a creative challenge.</div>
+    </div>
+    <div class="event-card" data-category="Non-Technical">
+      <div class="event-icon">💡</div>
+      <div class="event-name">Ideathon</div>
+      <div class="event-desc">Pitch your most unique ideas to solve given problem statements. Think big, present bold.</div>
+    </div>
+    <div class="event-card" data-category="Non-Technical">
+      <div class="event-icon">🎓</div>
+      <div class="event-name">Know Your Branch</div>
+      <div class="event-desc">Speak about or demonstrate your knowledge of the EEE branch — from basics to breakthroughs.</div>
+    </div>
+    <div class="event-card see-all-card">
+      <div class="event-icon">→</div>
+      <div class="event-name" style="color:var(--blue-light)">View All Events</div>
+      <div class="event-desc">10+ events across technical, non-technical &amp; surprise fun categories await you.</div>
+      <a href="pages/events.html" class="see-all-link">Explore All Events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FEATURED WORKSHOPS ════ -->
+<section class="section-workshops-preview">
+  <div class="section-header">
+    <div class="section-tag">// SKILL BUILDING</div>
+    <h2 class="section-title">Hands-on <span class="highlight">Workshops</span></h2>
+  </div>
+  <div class="workshops-row">
+    <div class="workshop-card"><div class="ws-num">01</div><div class="ws-title">PCB Design</div><div class="ws-details">6+ hrs · SVU Certificate · ₹150</div></div>
+    <div class="workshop-card"><div class="ws-num">02</div><div class="ws-title">Inverter Design</div><div class="ws-details">6+ hrs · SVU Certificate · ₹150</div></div>
+    <div class="workshop-card"><div class="ws-num">03</div><div class="ws-title">IoT Bootcamp</div><div class="ws-details">6+ hrs · SVU Certificate · ₹150</div></div>
+  </div>
+  <div style="text-align:center;margin-top:1.8rem">
+    <a href="pages/workshops.html" class="outline-btn">See All Workshops →</a>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logos-row">
+        <img src="assets/eeesa_logo.jpg" alt="EEESA" class="footer-logo-img"/>
+        <img src="assets/eblaze_logo.jpeg" alt="E-Blaze" class="footer-logo-img"/>
+        <img src="assets/svu_logo.webp" alt="SVU" class="footer-logo-img svu"/>
+      </div>
+      <div class="footer-logo-title">⚡ E-BLAZE 2K26</div>
+      <div class="footer-tagline">Electrical &amp; Electronics Engineering Students Association<br>Sri Venkateswara University College of Engineering, Tirupati</div>
+    </div>
+    <div class="footer-links-group">
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <a href="index.html">Home</a><a href="pages/events.html">Events</a>
+        <a href="pages/workshops.html">Workshops</a><a href="pages/gallery.html">Glimpses</a>
+        <a href="pages/about.html">About Us</a><a href="pages/contact.html">Contact</a>
+        <a href="pages/register.html">Register</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Connect</div>
+        <a href="https://www.instagram.com/e_blaze_2k26_" target="_blank" class="social-link">📸 &nbsp;@e_blaze_2k26_</a>
+        <a href="mailto:eblaze.eee.svuce@gmail.com" class="social-link">✉️ &nbsp;eblaze.eee.svuce@gmail.com</a>
+        <a href="https://www.svuce-eee.in/" target="_blank" class="social-link">⚡ &nbsp;SVUCE EEE Department</a>
+        <a href="https://www.svuce.edu.in/" target="_blank" class="social-link">🎓 &nbsp;SVUCE Official Site</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 E-Blaze | EEESA, SVUCE · All Rights Reserved</span>
+    <span>Designed with ⚡ by EEESA Tech Team</span>
+  </div>
+</footer>
+
+<script src="js/intro.js"></script>
+<script src="js/bg-canvas.js"></script>
+<script src="js/main.js"></script>
+<style>
+#hero-title-glitch{animation:glitch 6s infinite;}
+@keyframes glitch{0%,93%,100%{text-shadow:none}95%{text-shadow:-2px 0 rgba(245,197,24,0.7),2px 0 rgba(26,111,196,0.7)}96%{text-shadow:2px 0 rgba(245,197,24,0.7),-2px 0 rgba(26,111,196,0.7)}97%{text-shadow:none}}
+</style>
+</body>
+</html>
