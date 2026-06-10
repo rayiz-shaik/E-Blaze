@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>My Results | E-Blaze 2K26</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#f5c518;--gold2:#ffe066;--dark:#050505;--dark2:#0a0a0a;
+  --card:#0e0e0e;--border:rgba(245,197,24,0.18);
+  --text:#e8dfc8;--dim:#8a7d60;
+  --green:#22a355;--red:#e53e3e;--blue:#4fa3e0;--orange:#f08030;
+  --fd:'Cinzel',serif;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;
+}
+body{background:var(--dark);color:var(--text);font-family:var(--fb);min-height:100vh;}
+
+/* ── Top nav ── */
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:60px;background:rgba(5,5,5,0.98);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:var(--fd);font-size:0.9rem;font-weight:900;color:var(--gold);letter-spacing:2px;cursor:pointer;}
+.nav-back{font-family:var(--fm);font-size:0.62rem;color:var(--dim);letter-spacing:1.5px;background:none;border:1px solid var(--border);padding:4px 12px;cursor:pointer;transition:all 0.2s;}
+.nav-back:hover{color:var(--gold);border-color:var(--gold);}
+
+/* ── Login ── */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 60px);padding:1.5rem;background:radial-gradient(ellipse at 50% 30%,#080808,#000);}
+.login-wrap{width:100%;max-width:440px;}
+.login-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);}
+.login-hdr{padding:2rem 2rem 1.4rem;text-align:center;border-bottom:1px solid var(--border);}
+.login-icon{font-size:2.5rem;margin-bottom:0.5rem;}
+.login-title{font-family:var(--fd);font-size:1.1rem;font-weight:900;color:#fff;letter-spacing:2px;}
+.login-sub{font-family:var(--fm);font-size:0.6rem;color:var(--dim);letter-spacing:2px;margin-top:0.25rem;}
+.login-body{padding:1.6rem 2rem;}
+.fl{font-family:var(--fm);font-size:0.6rem;color:var(--dim);letter-spacing:2px;display:block;margin-bottom:0.35rem;}
+.fi{width:100%;background:#0a0a0a;border:1px solid var(--border);color:var(--text);font-family:var(--fm);font-size:0.95rem;padding:0.65rem 1rem;outline:none;margin-bottom:0.9rem;transition:border-color 0.3s;}
+.fi:focus{border-color:var(--gold);}
+.login-btn{width:100%;font-family:var(--fd);font-size:0.82rem;font-weight:700;letter-spacing:2px;color:#000;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;padding:0.8rem;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:all 0.3s;}
+.login-btn:hover{background:linear-gradient(135deg,#fff,var(--gold2));}
+.login-err{display:none;font-family:var(--fm);font-size:0.68rem;color:var(--red);padding:0.4rem 0.7rem;border:1px solid rgba(229,62,62,0.3);background:rgba(229,62,62,0.06);margin-bottom:0.7rem;}
+.login-note{font-family:var(--fm);font-size:0.6rem;color:var(--dim);text-align:center;margin-top:0.9rem;letter-spacing:1px;line-height:1.7;}
+
+/* ── Dashboard ── */
+#dashboard{display:none;padding:1.5rem;max-width:960px;margin:0 auto;}
+
+/* Participant header card */
+.p-header{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);padding:1.3rem 1.5rem;margin-bottom:1.5rem;display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;}
+.p-avatar{width:54px;height:54px;background:linear-gradient(135deg,rgba(245,197,24,0.15),rgba(245,197,24,0.05));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.4rem;color:var(--gold);font-weight:900;flex-shrink:0;}
+.p-info{flex:1;}
+.p-name{font-family:var(--fd);font-size:1.1rem;font-weight:900;color:#fff;letter-spacing:1px;}
+.p-id{font-family:var(--fm);font-size:0.75rem;color:var(--gold);margin-top:2px;}
+.p-meta{font-family:var(--fb);font-size:0.85rem;color:var(--dim);margin-top:3px;}
+.p-pass-badge{display:inline-block;font-family:var(--fm);font-size:0.62rem;padding:3px 10px;border:1px solid rgba(245,197,24,0.35);color:var(--gold);background:rgba(245,197,24,0.06);letter-spacing:1px;margin-top:5px;}
+.p-logout{font-family:var(--fm);font-size:0.6rem;color:var(--dim);background:none;border:1px solid var(--border);padding:4px 10px;cursor:pointer;align-self:flex-start;margin-left:auto;}
+.p-logout:hover{color:var(--red);border-color:rgba(229,62,62,0.4);}
+
+/* Section */
+.section{margin-bottom:2rem;}
+.section-title{font-family:var(--fd);font-size:0.78rem;font-weight:700;color:var(--gold);letter-spacing:3px;padding-bottom:0.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem;}
+
+/* Event result card */
+.result-card{background:var(--card);border:1px solid var(--border);margin-bottom:0.9rem;overflow:hidden;}
+.rc-header{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1.1rem;background:#0a0a0a;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+.rc-name{font-family:var(--fd);font-size:0.85rem;font-weight:700;color:#fff;letter-spacing:1px;}
+.rc-status{font-family:var(--fm);font-size:0.6rem;padding:2px 9px;border:1px solid;letter-spacing:1px;}
+.st-active{color:var(--green);border-color:rgba(34,163,85,0.4);}
+.st-promoted{color:var(--blue);border-color:rgba(79,163,224,0.4);}
+.st-eliminated{color:var(--red);border-color:rgba(229,62,62,0.4);}
+.st-winner{color:var(--gold);border-color:rgba(245,197,24,0.5);background:rgba(245,197,24,0.07);}
+.rc-body{padding:1rem 1.1rem;display:none;}
+.rc-body.open{display:block;}
+.rc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.6rem;margin-bottom:0.8rem;}
+.rc-item{background:#0a0a0a;padding:0.6rem 0.8rem;}
+.rc-label{font-family:var(--fm);font-size:0.58rem;color:var(--dim);letter-spacing:1.5px;margin-bottom:2px;}
+.rc-value{font-family:var(--fb);font-size:0.92rem;color:#fff;font-weight:600;}
+.rc-value.gold{color:var(--gold);font-family:var(--fd);font-size:1rem;font-weight:900;}
+.rc-value.green{color:var(--green);}
+.rc-value.red{color:var(--red);}
+.rc-value.blue{color:var(--blue);}
+.scores-section{margin-top:0.7rem;border-top:1px solid var(--border);padding-top:0.7rem;}
+.scores-title{font-family:var(--fm);font-size:0.58rem;color:var(--dim);letter-spacing:2px;margin-bottom:0.5rem;}
+.score-row{display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid rgba(245,197,24,0.05);font-size:0.85rem;}
+.score-field{color:var(--dim);font-family:var(--fb);}
+.score-val{color:#fff;font-weight:700;font-family:var(--fm);}
+.notes-box{margin-top:0.7rem;padding:0.6rem 0.8rem;background:rgba(245,197,24,0.03);border:1px solid rgba(245,197,24,0.1);font-family:var(--fb);font-size:0.85rem;color:var(--dim);line-height:1.6;}
+.toggle-arr{font-size:0.7rem;color:var(--dim);transition:transform 0.2s;}
+.toggle-arr.open{transform:rotate(180deg);}
+
+/* Workshop progress card */
+.ws-card{background:var(--card);border:1px solid var(--border);padding:1.1rem 1.2rem;margin-bottom:0.9rem;}
+.ws-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;}
+.ws-card-name{font-family:var(--fd);font-size:0.85rem;font-weight:700;color:#fff;letter-spacing:1px;}
+.ws-att{font-family:var(--fm);font-size:0.6rem;padding:2px 8px;border:1px solid;letter-spacing:1px;}
+.att-present{color:var(--green);border-color:rgba(34,163,85,0.35);}
+.att-absent{color:var(--red);border-color:rgba(229,62,62,0.35);}
+.ws-progress-list{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.7rem;}
+.ws-prog-row{display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0.7rem;background:#0a0a0a;}
+.ws-prog-label{font-family:var(--fm);font-size:0.62rem;color:var(--dim);letter-spacing:1px;flex:1;}
+.ws-prog-val{font-family:var(--fm);font-size:0.62rem;padding:2px 8px;border:1px solid;}
+.prog-done{color:var(--green);border-color:rgba(34,163,85,0.35);}
+.prog-inprogress{color:var(--orange);border-color:rgba(240,128,48,0.35);}
+.prog-pending{color:var(--dim);border-color:rgba(138,125,96,0.2);}
+.prog-skipped{color:var(--blue);border-color:rgba(79,163,224,0.3);}
+.ws-final-score{display:flex;align-items:center;gap:0.5rem;font-family:var(--fm);font-size:0.62rem;color:var(--dim);letter-spacing:1px;}
+.ws-score-val{color:var(--gold);font-family:var(--fd);font-size:1rem;font-weight:900;margin-left:auto;}
+
+/* No results yet */
+.no-result{text-align:center;padding:1.5rem 1rem;background:var(--card);border:1px solid var(--border);font-family:var(--fm);font-size:0.7rem;color:var(--dim);letter-spacing:1px;line-height:1.8;}
+
+/* Refresh btn */
+.refresh-bar{display:flex;justify-content:flex-end;margin-bottom:0.7rem;}
+.refresh-btn{font-family:var(--fm);font-size:0.62rem;color:var(--dim);background:none;border:1px solid var(--border);padding:4px 12px;cursor:pointer;letter-spacing:1px;}
+.refresh-btn:hover{color:var(--gold);border-color:var(--gold);}
+
+@media(max-width:500px){.rc-grid{grid-template-columns:1fr;}.p-header{flex-direction:column;gap:0.8rem;}.p-logout{margin-left:0;}}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="nav-brand" onclick="location.href='../index.html'">⚡ E-BLAZE 2K26</div>
+  <button class="nav-back" onclick="location.href='../index.html'">← Back to Site</button>
+</div>
+
+<!-- ════ LOGIN ════ -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-hdr">
+        <div class="login-icon">🎓</div>
+        <div class="login-title">PARTICIPANT PORTAL</div>
+        <div class="login-sub">VIEW YOUR RESULTS · E-BLAZE 2K26</div>
+      </div>
+      <div class="login-body">
+        <div class="login-err" id="login-err"></div>
+        <label class="fl">REGISTRATION ID</label>
+        <input type="text" class="fi" id="inp-regid" placeholder="e.g. EB26-0042" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')doLogin()"/>
+        <label class="fl">YOUR EMAIL ADDRESS</label>
+        <input type="email" class="fi" id="inp-email" placeholder="the email you registered with" onkeydown="if(event.key==='Enter')doLogin()"/>
+        <button class="login-btn" id="login-btn" onclick="doLogin()">🎓 VIEW MY RESULTS</button>
+        <div class="login-note">
+          Enter your Registration ID (EB26-XXXX) and the<br/>email address you used during registration.<br/><br/>
+          Results are updated live by event coordinators.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DASHBOARD ════ -->
+<div id="dashboard">
+  <!-- Participant info header -->
+  <div class="p-header" id="p-header">
+    <div class="p-avatar" id="p-avatar">?</div>
+    <div class="p-info">
+      <div class="p-name" id="p-name">—</div>
+      <div class="p-id" id="p-id">—</div>
+      <div class="p-meta" id="p-meta">—</div>
+      <div class="p-pass-badge" id="p-pass">—</div>
+    </div>
+    <button class="p-logout" onclick="doLogout()">Logout</button>
+  </div>
+
+  <div class="refresh-bar">
+    <button class="refresh-btn" onclick="loadResults()">↺ Refresh Results</button>
+  </div>
+
+  <!-- Events section -->
+  <div class="section" id="events-section">
+    <div class="section-title">⚡ MY EVENT RESULTS</div>
+    <div id="events-results"></div>
+  </div>
+
+  <!-- Workshops section -->
+  <div class="section" id="workshops-section" style="display:none">
+    <div class="section-title">🛠️ MY WORKSHOP PROGRESS</div>
+    <div id="workshops-results"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var API   = window.location.origin;
+var P     = null;   // participant data from server
+var RESULTS = null; // results data
+
+// ── Login ──────────────────────────────────────────────────
+window.doLogin = function(){
+  var regId = document.getElementById('inp-regid').value.trim().toUpperCase();
+  var email = document.getElementById('inp-email').value.trim();
+  var err   = document.getElementById('login-err');
+  err.style.display='none';
+
+  if(!regId || !email){ showErr('Please enter both your Registration ID and email.'); return; }
+  if(email.indexOf('@')===-1){ showErr('Please enter a valid email address.'); return; }
+
+  var btn = document.getElementById('login-btn');
+  btn.textContent='⏳ Loading...'; btn.disabled=true;
+
+  fetch(API+'/api/portal/participant-login',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({registrationId:regId, email:email}),
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){
+      P       = d.participant;
+      RESULTS = d.results;
+      showDashboard();
+    } else {
+      showErr(d.message||'Login failed. Check your Registration ID and email.');
+    }
+  })
+  .catch(()=>showErr('Cannot connect to server. Please check your internet connection.'))
+  .finally(()=>{ btn.textContent='🎓 VIEW MY RESULTS'; btn.disabled=false; });
+};
+
+function showErr(m){
+  var e=document.getElementById('login-err');
+  e.textContent='⚠️ '+m; e.style.display='block';
+}
+
+// ── Show dashboard ─────────────────────────────────────────
+function showDashboard(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  fillHeader();
+  renderResults();
+}
+
+function fillHeader(){
+  var initials = (P.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('p-avatar').textContent = initials;
+  document.getElementById('p-name').textContent   = P.name;
+  document.getElementById('p-id').textContent     = P.registrationId;
+  document.getElementById('p-meta').textContent   = P.college+' · '+P.department+' · '+P.yearOfStudy;
+  document.getElementById('p-pass').textContent   = P.pass;
+}
+
+// ── Load fresh results ─────────────────────────────────────
+window.loadResults = function(){
+  if(!P) return;
+  fetch(API+'/api/portal/participant-login',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({registrationId:P.registrationId, email:P.email}),
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){ RESULTS=d.results; renderResults(); }
+  }).catch(()=>{});
+};
+
+// ── Render all results ─────────────────────────────────────
+function renderResults(){
+  renderEventResults();
+  renderWorkshopResults();
+}
+
+// ── Event results ──────────────────────────────────────────
+function renderEventResults(){
+  var container = document.getElementById('events-results');
+  var evData    = RESULTS?.events||{};
+  var evNames   = Object.keys(evData);
+
+  if(evNames.length===0){
+    container.innerHTML='<div class="no-result">📋 No event results yet.<br/>Results will appear here once the event coordinators update your scores.</div>';
+    return;
+  }
+
+  container.innerHTML = evNames.map(function(name){
+    var d      = evData[name];
+    var stCls  = {Active:'st-active',Promoted:'st-promoted',Eliminated:'st-eliminated',Winner:'st-winner'}[d.status]||'st-active';
+    var scores = d.scores||{};
+    var fields = d.evaluationFields||[];
+    var hasScores = fields.some(f=>scores[f]);
+
+    var scoresHTML = '';
+    if(hasScores){
+      scoresHTML=`<div class="scores-section">
+        <div class="scores-title">EVALUATION SCORES</div>
+        ${fields.filter(f=>scores[f]).map(f=>`
+          <div class="score-row">
+            <span class="score-field">${esc(f)}</span>
+            <span class="score-val">${esc(scores[f])}</span>
+          </div>`).join('')}
+      </div>`;
+    }
+
+    var notesHTML = d.notes ? `<div class="notes-box">📝 <em>${esc(d.notes)}</em></div>` : '';
+
+    return `<div class="result-card">
+      <div class="rc-header" onclick="toggleCard(this)">
+        <div class="rc-name">${esc(name)}</div>
+        <div style="display:flex;align-items:center;gap:0.6rem">
+          <span class="rc-status ${stCls}">${esc(d.status)}</span>
+          <span class="toggle-arr">▼</span>
+        </div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-grid">
+          <div class="rc-item"><div class="rc-label">CURRENT ROUND</div><div class="rc-value gold">${esc(d.round||'—')}</div></div>
+          <div class="rc-item"><div class="rc-label">STATUS</div><div class="rc-value ${stCls.replace('st-','')}">${esc(d.status)}</div></div>
+          ${d.totalScore ? `<div class="rc-item"><div class="rc-label">TOTAL SCORE</div><div class="rc-value gold">${esc(String(d.totalScore))}</div></div>` : ''}
+          ${d.rank ? `<div class="rc-item"><div class="rc-label">RANK</div><div class="rc-value gold">${esc(String(d.rank))}</div></div>` : ''}
+          ${d.updatedAt ? `<div class="rc-item" style="grid-column:1/-1"><div class="rc-label">LAST UPDATED</div><div class="rc-value" style="font-family:var(--fm);font-size:0.72rem">${esc(d.updatedAt)}</div></div>` : ''}
+        </div>
+        ${scoresHTML}
+        ${notesHTML}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── Workshop results ────────────────────────────────────────
+function renderWorkshopResults(){
+  var container = document.getElementById('workshops-results');
+  var wsData    = RESULTS?.workshops||{};
+  var wsNames   = Object.keys(wsData);
+
+  var wsSection = document.getElementById('workshops-section');
+  if(wsNames.length===0){ wsSection.style.display='none'; return; }
+  wsSection.style.display='block';
+
+  container.innerHTML = wsNames.map(function(name){
+    var d      = wsData[name];
+    var att    = d.attendance||'Present';
+    var attCls = att==='Absent'?'att-absent':'att-present';
+    var progress = d.progress||{};
+    var fields = d.progressFields||[];
+
+    var progressHTML = fields.map(function(f){
+      var v = progress[f]||'Pending';
+      var cls = {Done:'prog-done','In Progress':'prog-inprogress',Pending:'prog-pending',Skipped:'prog-skipped'}[v]||'prog-pending';
+      var icon = {Done:'✅','In Progress':'🔄',Pending:'⏳',Skipped:'⏭'}[v]||'⏳';
+      return `<div class="ws-prog-row">
+        <span class="ws-prog-label">${esc(f)}</span>
+        <span class="ws-prog-val ${cls}">${icon} ${esc(v)}</span>
+      </div>`;
+    }).join('');
+
+    var notesHTML = d.notes ? `<div class="notes-box" style="margin-top:0.5rem">📝 <em>${esc(d.notes)}</em></div>`:'';
+
+    return `<div class="ws-card">
+      <div class="ws-card-top">
+        <div class="ws-card-name">🛠️ ${esc(name)}</div>
+        <span class="ws-att ${attCls}">${att==='Absent'?'✗ Absent':'✔ Present'}</span>
+      </div>
+      <div class="ws-progress-list">${progressHTML}</div>
+      ${d.score ? `<div class="ws-final-score"><span>FINAL SCORE</span><span class="ws-score-val">${esc(String(d.score))}</span></div>` : ''}
+      ${notesHTML}
+      ${d.updatedAt ? `<div style="font-family:var(--fm);font-size:0.58rem;color:var(--dim);margin-top:0.5rem;letter-spacing:1px;">Updated: ${esc(d.updatedAt)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Toggle event card expand/collapse ───────────────────────
+window.toggleCard = function(hdr){
+  var body = hdr.nextElementSibling;
+  var arr  = hdr.querySelector('.toggle-arr');
+  body.classList.toggle('open');
+  if(arr) arr.classList.toggle('open');
+};
+
+// ── Logout ──────────────────────────────────────────────────
+window.doLogout = function(){
+  P=null; RESULTS=null;
+  document.getElementById('dashboard').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('inp-regid').value='';
+  document.getElementById('inp-email').value='';
+  document.getElementById('login-err').style.display='none';
+};
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+})();
+</script>
+</body>
+</html>

@@ -1,14 +1,8 @@
 // ═══════════════════════════════════════════════════════════════
 // config.js — ALL SETTINGS IN ONE PLACE
 // ═══════════════════════════════════════════════════════════════
-// TO CHANGE FEES:       Edit the `fees` section below
-// TO CHANGE EVENT INFO: Edit the `event` section below
-// TO CHANGE UPI:        Edit your .env file (UPI_ID, UPI_NAME)
-// ═══════════════════════════════════════════════════════════════
-
 module.exports = {
 
-  // ── Event Details ────────────────────────────────────────────
   event: {
     name:       'E-Blaze 2K26',
     organizer:  'EEESA — Electrical & Electronics Engineering Students Association',
@@ -22,59 +16,44 @@ module.exports = {
     email:      'eblaze.eee.svuce@gmail.com',
   },
 
-  // ── Registration ID Format ────────────────────────────────────
-  // IDs will be: EB26-0001, EB26-0002, EB26-0003 ...
-  // The counter auto-increments from registrations.json
   idPrefix: 'EB26',
 
-  // ── Fees ─────────────────────────────────────────────────────
-  // TO CHANGE ANY FEE — edit the values here ONLY
-  // The fee calculator in feeCalculator.js reads from this config
-  fees: {
-    base:          99,   // Access to all technical + non-technical + fun events
-    accommodation: 100,  // Food & accommodation for both days
-    workshops: {
-      pcb:       150,    // PCB Design Workshop
-      inverter:  150,    // Inverter Design Workshop
-      iot:       150,    // IoT Bootcamp
-      // TO ADD A NEW WORKSHOP FEE:
-      // newworkshop: 150,
-    },
+  // ── Pass pricing ─────────────────────────────────────────────
+  // TO CHANGE PRICE: edit values here ONLY
+  passes: {
+    spark: { name: 'The Spark', price: 349, originalPrice: 400, maxEvents: 4, maxWorkshops: 0 },
+    pulse: { name: 'The Pulse', price: 399, originalPrice: 500, maxEvents: 3, maxWorkshops: 1, allowedWorkshops: ['pcb','rps'] },
+    surge: { name: 'The Surge', price: 499, originalPrice: 650, maxEvents: 5, maxWorkshops: 2, allowedWorkshops: ['pcb','rps','iot'] },
   },
 
-  // ── Available Events ─────────────────────────────────────────
-  // TO ADD A NEW EVENT: add it to the correct array below
-  // Must also add the checkbox in register.html → pages/register.html
+  // Legacy fee structure (kept for backward compat with feeCalculator)
+  fees: {
+    base: 99,
+    accommodation: 0,
+    workshop1Price: 0,
+    workshop2Price: 0,
+    workshops: { pcb: 0, rps: 0, iot: 0 },
+  },
+
+  // ── Events list ───────────────────────────────────────────────
+  // TO ADD EVENT: add to correct array + add chip in pass-details.html
   events: {
     technical: [
-      'Tech Hunt',
-      'Circuit Mania',
-      'Fly Wheels',
-      'Code Craft Fusion',
-      // Add more technical events here
+      'Tech Hunt', 'Circuit Mania', 'Project Expo', 'Code Craft Fusion',
     ],
     nonTechnical: [
-      'Ideathon',
-      'Poster Presentation',
-      'Know Your Branch',
-      'Show Your Talent',
-      // Add more non-technical events here
+      'Ideathon', 'Paper Presentation', 'Know Your Branch',
+      'E-Sports', 'Show Your Talent',
     ],
-    fun: [
-      'Fun Events',
-      // Surprise events can be added here
-    ],
+    fun: ['Fun Events'],
   },
 
-  // ── Workshop Options ─────────────────────────────────────────
-  // TO ADD A NEW WORKSHOP: add here AND in register.html AND fees.workshops above
+  // ── Workshops ─────────────────────────────────────────────────
   workshops: [
-    { id: 'pcb',      name: 'PCB Design',      fee: 150 },
-    { id: 'inverter', name: 'Inverter Design',  fee: 150 },
-    { id: 'iot',      name: 'IoT Bootcamp',     fee: 150 },
+    { id: 'pcb',      name: 'PCB Design'     },
+    { id: 'rps', name: 'RPS Design' },
+    { id: 'iot',      name: 'IoT Bootcamp'   },
   ],
 
-  // Max workshops a participant can register for
   maxWorkshops: 2,
-
 };

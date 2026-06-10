@@ -6,11 +6,19 @@
 <link rel="stylesheet" href="../css/style.css"/>
 <link rel="stylesheet" href="../css/pages.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+.efc-meta-row{display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.5rem;}
+.evt-tag{font-family:var(--font-mono);font-size:0.58rem;padding:2px 8px;letter-spacing:1px;border:1px solid;display:inline-block;}
+.evt-tag.team{color:#4fa3e0;border-color:rgba(79,163,224,0.3);background:rgba(79,163,224,0.06);}
+.evt-tag.spot{color:#22a355;border-color:rgba(34,163,85,0.3);background:rgba(34,163,85,0.06);}
+.evt-tag.nospot{color:#f08030;border-color:rgba(240,128,48,0.3);background:rgba(240,128,48,0.06);}
+.evt-tag.free{color:#22a355;border-color:rgba(34,163,85,0.4);background:rgba(34,163,85,0.1);font-weight:700;}
+</style>
 </head>
 <body>
 <nav id="navbar">
   <div class="nav-brand-left" onclick="location.href='../index.html'">
-    <img src="../assets/eeesa_logo.jpg" alt="EEESA"/>
+    <img src="../assets/eeesa_logo.png" alt="EEESA"/>
     <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
   </div>
   <div class="nav-center-group">
@@ -46,7 +54,15 @@
 <div class="page-hero">
   <div class="page-hero-tag">// COMPETITIONS &amp; CHALLENGES</div>
   <h1 class="page-hero-title">E-Blaze <span>Events</span></h1>
-  <p class="page-hero-desc">10+ events across technical, non-technical &amp; fun categories · April 4 &amp; 5, 2026</p>
+  <p class="page-hero-desc">10+ events · Technical · Non-Technical · Fun · April 4 &amp; 5, 2026 · SVUCE, Tirupati</p>
+</div>
+
+<!-- Legend -->
+<div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;padding:0.75rem 1.5rem;background:var(--dark2);border-bottom:1px solid var(--border);font-size:0;">
+  <span class="evt-tag team">👥 Team Event</span>
+  <span class="evt-tag spot">✅ Spot Reg Available</span>
+  <span class="evt-tag nospot">⚠️ No Spot Reg — Pre-register Only</span>
+  <span class="evt-tag free">🎁 Free Entry</span>
 </div>
 
 <div class="filter-bar">
@@ -59,114 +75,121 @@
 <div class="page-content">
 <div class="events-full-grid" id="events-container">
 
-  <!-- ═══ TECHNICAL ═══ -->
+  <!-- ═══════════ TECHNICAL ═══════════ -->
   <div class="event-full-card" data-cat="technical">
     <div class="efc-header"><span class="efc-icon">🔍</span><div class="efc-cat">Technical</div></div>
     <h3 class="efc-title">Tech Hunt</h3>
     <p class="efc-desc">Participants hunt for various hidden circuit elements and components scattered across the labs and specified areas. A test of EEE knowledge, sharp observation, and speed — find them all before the clock runs out!</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <div class="efc-meta-row">
+      <span class="evt-tag spot">✅ Spot Registration Available</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
   <div class="event-full-card" data-cat="technical">
     <div class="efc-header"><span class="efc-icon">🔌</span><div class="efc-cat">Technical</div></div>
     <h3 class="efc-title">Circuit Mania</h3>
     <p class="efc-desc">Participants are presented with various types of circuits and must identify them, understand how they work, and detect any faults. From analog circuits to power electronics — how well do you know your circuits?</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <div class="efc-meta-row">
+      <span class="evt-tag spot">✅ Spot Registration Available</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
   <div class="event-full-card" data-cat="technical">
-    <div class="efc-header"><span class="efc-icon">⚙️</span><div class="efc-cat">Technical</div></div>
-    <h3 class="efc-title">Fly Wheels</h3>
-    <p class="efc-desc">An exciting hands-on challenge where participants must design and build a functioning creation on wheels using provided materials. Engineering creativity, resourcefulness, and mechanical thinking all come into play!</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <div class="efc-header"><span class="efc-icon">🏗️</span><div class="efc-cat">Technical</div></div>
+    <h3 class="efc-title">Project Expo</h3>
+    <p class="efc-desc">Showcase your amazing projects to the world! Participants display their innovative builds at SVUCE — from hardware prototypes to software solutions. Demonstrate your work, explain your ideas, and inspire fellow engineers.</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag nospot">⚠️ No Spot Registration — Pre-register Only</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
   <div class="event-full-card" data-cat="technical">
     <div class="efc-header"><span class="efc-icon">💻</span><div class="efc-cat">Technical</div></div>
     <h3 class="efc-title">Code Craft Fusion</h3>
-    <p class="efc-desc">Participants must create something innovative and functional using programming. Whether it's an algorithm, an interface, or an embedded solution — code something that stands out. Where logic meets creativity.</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <p class="efc-desc">Create something innovative and functional using programming — an algorithm, interface, or embedded solution. Code something that stands out. Where logic meets creativity and engineering.</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag team">👥 Team: 1–3 participants<br>
+        💻 Bring your own laptops for this one!
+      </span>
+      <span class="evt-tag spot">✅ Spot Registration Available</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
-  <div class="event-full-card coming-soon-card" data-cat="technical">
-    <div class="efc-header" style="justify-content:center"><span class="efc-icon" style="font-size:2.2rem">⚡</span></div>
-    <h3 class="efc-title" style="text-align:center">More Technical Events</h3>
-    <p class="efc-desc" style="text-align:center">More technical events are being finalized. Stay tuned — we promise it'll be electrifying!</p>
-    <p style="font-family:var(--font-mono);font-size:0.68rem;color:var(--gold);letter-spacing:2px;text-align:center;margin-top:auto">COMING SOON</p>
-  </div>
-
-  <!-- ═══ NON-TECHNICAL ═══ -->
+  <!-- ═══════════ NON-TECHNICAL ═══════════ -->
   <div class="event-full-card" data-cat="non-technical">
     <div class="efc-header"><span class="efc-icon">💡</span><div class="efc-cat non-technical">Non-Technical</div></div>
     <h3 class="efc-title">Ideathon</h3>
-    <p class="efc-desc">Problem statements are provided to participants beforehand. Pitch your most unique, creative, and feasible idea to our panel. Judged on innovation, clarity, real-world impact, and presentation quality. Think big. Present bold.</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <p class="efc-desc">Problem statements are provided beforehand. Pitch your most unique, creative, and feasible idea to our panel. Judged on innovation, clarity, real-world impact, and presentation quality. Think big. Present bold.</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag team">👥 Team: 2–4 participants</span>
+      <span class="evt-tag nospot">⚠️ No Spot Registration — Pre-register Only</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
   <div class="event-full-card" data-cat="non-technical">
-    <div class="efc-header"><span class="efc-icon">🖼️</span><div class="efc-cat non-technical">Non-Technical</div></div>
-    <h3 class="efc-title">Poster Presentation</h3>
-    <p class="efc-desc">Topics from the EEE domain are assigned beforehand. Teams design, print, and present an informative poster on their topic. Evaluation is based on content accuracy, design quality, and how well you can defend your work.</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <div class="efc-header"><span class="efc-icon">📄</span><div class="efc-cat non-technical">Non-Technical</div></div>
+    <h3 class="efc-title">Paper Presentation</h3>
+    <p class="efc-desc">Topics from the EEE domain are assigned beforehand. Research, prepare, and present a technical paper on your topic. Evaluated on content accuracy, depth of research, clarity of presentation, and your ability to defend your work.</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag nospot">⚠️ No Spot Registration — Pre-register Only</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
   <div class="event-full-card" data-cat="non-technical">
     <div class="efc-header"><span class="efc-icon">🎓</span><div class="efc-cat non-technical">Non-Technical</div></div>
     <h3 class="efc-title">Know Your Branch</h3>
-    <p class="efc-desc">A unique event where participants speak about or demonstrate their knowledge of the EEE branch — from fundamentals to cutting-edge applications. Show the world what EEE is all about, and why you chose it!</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <p class="efc-desc">A unique event where participants speak about or demonstrate their knowledge of the EEE branch — from fundamentals to cutting-edge applications. Show the world what EEE is all about and why you chose it!</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag spot">✅ Spot Registration Available</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
+  </div>
+
+  <div class="event-full-card" data-cat="non-technical">
+    <div class="efc-header"><span class="efc-icon">🎮</span><div class="efc-cat non-technical">Non-Technical</div></div>
+    <h3 class="efc-title">E-Sports</h3>
+    <p class="efc-desc">Compete in thrilling gaming battles against fellow participants! Show off your gaming skills, strategy, and reflexes. Game titles and format will be announced closer to the event. Casual or pro — everyone's welcome to step up and play!</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag spot">✅ Spot Registration Available</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
   <div class="event-full-card" data-cat="non-technical">
     <div class="efc-header"><span class="efc-icon">🎭</span><div class="efc-cat non-technical">Non-Technical</div></div>
     <h3 class="efc-title">Show Your Talent</h3>
-    <p class="efc-desc">Got a unique or hidden talent? This is your moment. Singing, dancing, poetry, art, stand-up, magic, or anything creative — step up, take the stage, and leave a mark that nobody forgets!</p>
-    <a href="register.html" class="efc-register-btn">Register Now →</a>
+    <p class="efc-desc">Got a hidden talent? This is your moment. Singing, dancing, poetry, art, stand-up, magic, or anything creative — step up, take the stage, and leave a mark nobody forgets. Open to everyone with no barriers!</p>
+    <div class="efc-meta-row">
+      <span class="evt-tag free">🎁 FREE — Open to all registered participants</span>
+    </div>
+    <a href="register.html" class="efc-register-btn" style="margin-top:0.9rem">Register Now →</a>
   </div>
 
-  <div class="event-full-card coming-soon-card" data-cat="non-technical">
-    <div class="efc-header" style="justify-content:center"><span class="efc-icon" style="font-size:2.2rem">📋</span></div>
-    <h3 class="efc-title" style="text-align:center">More Non-Technical Events</h3>
-    <p class="efc-desc" style="text-align:center">More non-technical events are being finalized by the team. Stay tuned for announcements!</p>
-    <p style="font-family:var(--font-mono);font-size:0.68rem;color:var(--blue-light);letter-spacing:2px;text-align:center;margin-top:auto">COMING SOON</p>
-  </div>
-
-  <!-- ═══ FUN ═══ -->
+  <!-- ═══════════ FUN ═══════════ -->
   <div class="event-full-card fun-mystery-card" data-cat="fun">
     <div style="font-size:3rem;margin-bottom:0.5rem">🎉</div>
     <h3 class="efc-title" style="color:#f08030">Surprise Fun Events</h3>
     <p class="efc-desc">Our fun events are a <strong style="color:#f08030">complete surprise</strong> — we're keeping them secret until the fest! But we guarantee one thing: <em style="color:var(--gold)">you WILL have an absolute blast.</em> Be ready for the unexpected!</p>
-    <div style="font-family:var(--font-mono);font-size:0.68rem;color:#f08030;letter-spacing:3px;margin-top:0.5rem">🤫 &nbsp;SHHH... IT'S A SECRET!</div>
+    <div class="efc-meta-row" style="justify-content:center;margin-top:0.6rem;">
+      <span class="evt-tag free">🎁 FREE — Open to all registered participants</span>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:0.68rem;color:#f08030;letter-spacing:3px;margin-top:0.6rem">🤫 &nbsp;SHHH... IT'S A SECRET!</div>
   </div>
 
 </div><!-- end grid -->
-
-<!--
-═══════════════════════════════════════════════════════
-HOW TO ADD NEW EVENTS:
-Copy this block and add inside the events-full-grid div:
-
-<div class="event-full-card" data-cat="technical">        ← change data-cat: technical / non-technical / fun
-  <div class="efc-header">
-    <span class="efc-icon">🔬</span>
-    <div class="efc-cat">Technical</div>             ← change label too
-  </div>
-  <h3 class="efc-title">Event Name Here</h3>
-  <p class="efc-desc">Description of the event...</p>
-  <a href="register.html" class="efc-register-btn">Register Now →</a>
-</div>
-
-Then update the filter-btn section if needed.
-═══════════════════════════════════════════════════════
--->
-
 </div><!-- page-content -->
 
 <footer id="footer">
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logos-row">
-        <img src="../assets/eeesa_logo.jpg" alt="EEESA" class="footer-logo-img"/>
+        <img src="../assets/eeesa_logo.png" alt="EEESA" class="footer-logo-img"/>
         <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze" class="footer-logo-img"/>
         <img src="../assets/svu_logo.webp" alt="SVU" class="footer-logo-img svu"/>
       </div>
@@ -183,7 +206,7 @@ Then update the filter-btn section if needed.
       <div class="footer-col">
         <div class="footer-col-title">Connect</div>
         <a href="https://www.instagram.com/e_blaze_2k26_" target="_blank" class="social-link">📸 @e_blaze_2k26_</a>
-        <a href="mailto:eblaze.eee.svuce@gmail.com" class="social-link">✉️ eblaze.eee.svuce@gmail.com</a>
+        <a href="mailto:eblaze.eee.svuce@gmail.com" class="social-link">✉️ &nbsp;eblaze.eee.svuce@gmail.com</a>
         <a href="https://www.svuce-eee.in/" target="_blank" class="social-link">⚡ SVUCE EEE Dept</a>
         <a href="https://www.svuce.edu.in/" target="_blank" class="social-link">🎓 SVUCE Official</a>
       </div>

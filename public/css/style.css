@@ -178,6 +178,18 @@ img { max-width: 100%; display: block; }
 }
 .nav-reg-btn:hover { background: linear-gradient(135deg,#fff,var(--gold-light)); box-shadow: var(--glow-gold); }
 
+.nav-login-btn {
+  font-family: var(--font-mono); font-size: clamp(0.58rem,1vw,0.7rem);
+  font-weight: 700; letter-spacing: 1.5px; color: var(--dark);
+  background: linear-gradient(135deg, var(--blue-light), var(--blue));
+  border: none; padding: 0.4rem 0.9rem; cursor: pointer;
+  clip-path: polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);
+  transition: all 0.3s; white-space: nowrap; text-decoration: none; display: inline-block;
+  flex-shrink: 0;
+}
+.nav-login-btn:hover { background: linear-gradient(135deg,#fff,var(--blue-light)); box-shadow: var(--glow-blue); }
+
+
 /* Right: SVU brand */
 .nav-brand-right {
   display: flex; align-items: center; gap: 0.45rem; cursor: pointer; flex-shrink: 0;
@@ -441,4 +453,103 @@ img { max-width: 100%; display: block; }
 @media (max-width: 380px) {
   .countdown-timer { gap:0.25rem; }
   .time-block { padding:0.35rem 0.5rem; min-width:52px; }
+}
+
+/* ═══════════════════════════════════════
+   LARGE SCREEN SUPPORT
+   Smartboards, 4K monitors, large TVs
+   min-width 1400px → 2400px+
+═══════════════════════════════════════ */
+
+/* Large desktop — 1400px to 1920px */
+@media (min-width: 1400px) {
+  :root { --nav-h: 72px; }
+  body { font-size: 17px; }
+
+  /* Navbar — scale up logos and text naturally */
+  .nav-brand-left img, .nav-logo-center img { width: 48px; height: 48px; }
+  .nav-brand-right img { width: 44px; height: 44px; }
+  .nav-brand-left-text .t1, .nav-brand-right-text .t1 { font-size: 0.88rem; }
+  .nav-link { font-size: 0.95rem; }
+  .nav-logo-center-text { font-size: 1.05rem; }
+  .nav-reg-btn { font-size: 0.78rem; padding: 0.5rem 1.1rem; }
+
+  /* Hero */
+  .hero-main-logo { width: 240px; height: 240px; }
+
+  /* Stats */
+  .stats-section { max-width: 1600px; margin: 0 auto; }
+  .stat-num { font-size: 2.8rem; }
+
+  /* Content containers — wider on large screens */
+  .page-content { max-width: 1400px; }
+  .events-full-grid { max-width: 1400px; grid-template-columns: repeat(3, 1fr); }
+  .workshops-full-grid { max-width: 1300px; grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Smartboard / 4K — 1920px and above */
+@media (min-width: 1920px) {
+  :root { --nav-h: 80px; }
+  body { font-size: 18px; }
+
+  #navbar {
+    padding: 0 3rem;
+    height: 80px;
+  }
+  .nav-brand-left img, .nav-logo-center img { width: 56px; height: 56px; }
+  .nav-brand-right img { width: 50px; height: 50px; }
+  .nav-link { font-size: 1rem; letter-spacing: 1.5px; }
+  .nav-logo-center-text { font-size: 1.15rem; }
+  .nav-reg-btn { font-size: 0.85rem; padding: 0.55rem 1.3rem; }
+  .nav-center-group { gap: 3rem; }
+  .nav-links { gap: 2rem; }
+
+  /* Hero scales well via clamp, but boost minimums */
+  .hero-main-logo { width: 280px; height: 280px; }
+  .hero-title { font-size: 7rem; }
+
+  /* Cards and grids */
+  .events-full-grid { max-width: 1700px; gap: 1.8rem; }
+  .workshops-full-grid { max-width: 1600px; gap: 1.8rem; }
+  .event-full-card, .workshop-full-card { padding: 2rem; }
+  .efc-title { font-size: 1.1rem; }
+  .efc-desc, .wfc-desc { font-size: 0.95rem; }
+  .page-content { max-width: 1700px; }
+
+  /* Footer */
+  #footer { padding: 3.5rem 4rem 0; }
+  .footer-logo-img { width: 48px; height: 48px; }
+  .footer-logo-title { font-size: 1.6rem; }
+
+  /* Forms */
+  .register-page-wrap, .form-wrap { max-width: 900px; }
+  .passes-grid { max-width: 1600px; }
+  .pass-price { font-size: 2.5rem; }
+}
+
+/* Very large / ultra-wide / smartboard 2K+ — 2400px+ */
+@media (min-width: 2400px) {
+  :root { --nav-h: 88px; }
+  body { font-size: 20px; }
+
+  #navbar { padding: 0 5rem; height: 88px; }
+  .nav-brand-left img, .nav-logo-center img { width: 64px; height: 64px; }
+  .nav-link { font-size: 1.1rem; }
+  .nav-logo-center-text { font-size: 1.3rem; }
+  .nav-reg-btn { font-size: 0.95rem; padding: 0.65rem 1.6rem; }
+
+  .hero-main-logo { width: 320px; height: 320px; }
+  .page-content { max-width: 2200px; }
+  .events-full-grid { max-width: 2200px; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+  .workshops-full-grid { max-width: 2000px; gap: 2rem; }
+  .passes-grid { max-width: 2000px; grid-template-columns: repeat(3,1fr); gap: 2.5rem; }
+  .pass-card { padding-bottom: 1rem; }
+  .pass-price { font-size: 3rem; }
+
+  /* Time blocks in countdown */
+  .time-num { font-size: 3rem; }
+  .time-block { min-width: 110px; padding: 1rem 1.5rem; }
+
+  /* Stats */
+  .stat-num { font-size: 3.5rem; }
 }

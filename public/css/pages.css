@@ -35,6 +35,15 @@
 }
 .efc-register-btn:hover { background:linear-gradient(135deg,#fff,var(--gold-light)); box-shadow:var(--glow-gold); }
 
+.efc-login-btn {
+  display:inline-block; font-family:var(--font-mono); font-size:0.7rem; font-weight:700;
+  letter-spacing:1.5px; color:var(--dark); background:linear-gradient(135deg,var(--blue-light),var(--blue));
+  padding:0.5rem 1.3rem; text-align:center;
+  clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);
+  transition:background 0.3s,box-shadow 0.3s;
+}
+.efc-login-btn:hover { background:linear-gradient(135deg,#fff,var(--blue-light)); box-shadow:var(--glow-blue); }
+
 .coming-soon-card { border-style:dashed; border-color:rgba(245,197,24,0.12); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:180px; }
 .fun-mystery-card { background:linear-gradient(135deg,rgba(240,128,48,0.07),rgba(245,197,24,0.04)); border-color:rgba(240,128,48,0.22); align-items:center; text-align:center; }
 

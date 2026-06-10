@@ -11,7 +11,7 @@
 
 <nav id="navbar">
   <div class="nav-brand-left" onclick="location.href='../index.html'">
-    <img src="../assets/eeesa_logo.jpg" alt="EEESA"/>
+    <img src="../assets/eeesa_logo.png" alt="EEESA"/>
     <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
   </div>
   <div class="nav-center-group">
@@ -103,8 +103,9 @@
         <span class="contact-item-label">Coordinators</span>
         <span class="contact-item-value">
           <!-- Replace with real names & numbers below -->
-          [Coordinator 1 Name] — <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a><br/>
-          [Coordinator 2 Name] — <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+          Rayiz Shaik [Technical Head] — <a href="tel:+917842426726">+91 78424 26726</a><br/>
+          Pardhasaradhi Birasalapati [Organizer] — <a href="tel:+917093614198">+91 70936 14198</a><br/>
+          Lokesh Gudimiralla [Coordinator] — <a href="tel:+919391589878">+91 93915 89878</a>
         </span>
       </div>
     </div>
@@ -148,11 +149,12 @@
         <textarea class="form-textarea" placeholder="Type your message here..." id="cf-message"></textarea>
       </div>
 
-      <div class="form-success-msg" id="contact-success" style="display:none;background:rgba(245,197,24,0.05);border:1px solid var(--gold);padding:0.9rem 1.2rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);letter-spacing:1px;margin-bottom:0.5rem;">
-        ✅ &nbsp;Message received! We'll get back to you soon.
+      <div id="contact-success" style="display:none;background:rgba(34,163,85,0.07);border:1px solid rgba(34,163,85,0.4);padding:0.9rem 1.2rem;font-family:var(--font-mono);font-size:0.75rem;color:#6ddb8a;letter-spacing:1px;margin-bottom:0.5rem;">
+        ✅ &nbsp;Message sent! We'll get back to you soon.
       </div>
+      <div id="contact-error" style="display:none;background:rgba(255,80,80,0.07);border:1px solid rgba(255,80,80,0.3);padding:0.8rem 1rem;font-family:var(--font-mono);font-size:0.72rem;color:#ff6b6b;letter-spacing:1px;margin-bottom:0.5rem;"></div>
 
-      <button class="form-submit" onclick="handleContact()">Send Message →</button>
+      <button class="form-submit" id="contact-submit-btn" onclick="handleContact()">Send Message →</button>
     </div>
   </div>
 
@@ -163,38 +165,48 @@
   <h2>Frequently Asked <span>Questions</span></h2>
 
   <div class="faq-item">
-    <div class="faq-question"><span class="faq-q-text">What is the registration fee for E-Blaze 2K26?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>The base fee is <strong style="color:var(--gold)">₹99</strong> which includes access to all technical, non-technical, and fun events. Add ₹100 for food &amp; accommodation for both days. Each workshop costs ₹150, and you can register for up to 2 workshops.</p></div>
+    <div class="faq-question"><span class="faq-q-text">What passes are available and what do they cost?</span><span class="faq-icon">+</span></div>
+    <div class="faq-answer"><p>There are 3 passes: <strong style="color:var(--gold)">The Spark (₹399)</strong> — festival entry + 4 events; <strong style="color:var(--gold)">The Pulse (₹499)</strong> — 3 events + 1 workshop + goodies; <strong style="color:var(--gold)">The Surge (₹599)</strong> — 5 events + 2 workshops + goodies. Food, accommodation and Show Your Talent are free for everyone.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-question"><span class="faq-q-text">Who can participate in E-Blaze 2K26?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>E-Blaze is open to all engineering students from colleges across Andhra Pradesh and beyond. Students from any branch and year are welcome to participate in events and workshops.</p></div>
+    <div class="faq-answer"><p>E-Blaze is open to all engineering students from colleges across Andhra Pradesh and beyond. Students from any branch and any year are welcome to participate.</p></div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-question"><span class="faq-q-text">Can I register for more than one workshop?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>Yes! You can register for a minimum of 1 and a maximum of 2 workshops. Each workshop costs ₹150 and includes a SVU participation certificate.</p></div>
+    <div class="faq-question"><span class="faq-q-text">Do I need to select events before arriving?</span><span class="faq-icon">+</span></div>
+    <div class="faq-answer"><p>Yes — during registration you select your event preferences in order of priority (e.g. 1st choice, 2nd choice…). This helps us plan scheduling. All events within your pass are covered — no extra cost. Note: Ideathon, Project Expo and Paper Presentation require pre-registration and do not allow spot entry.</p></div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-question"><span class="faq-q-text">Is accommodation provided?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>Yes. Accommodation and food for both days of the fest is available at an additional charge of ₹100 during registration. Select "Yes" for accommodation on the registration form.</p></div>
+    <div class="faq-question"><span class="faq-q-text">Are workshops included in the pass price?</span><span class="faq-icon">+</span></div>
+    <div class="faq-answer"><p>Yes. The Pulse pass includes 1 workshop and the Surge pass includes 2 workshops — both at no extra charge. The Spark pass does not include a workshop. All workshops come with an SVU participation certificate.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question"><span class="faq-q-text">Is accommodation provided? Is it free?</span><span class="faq-icon">+</span></div>
+    <div class="faq-answer"><p>Yes — accommodation and food are <strong style="color:var(--gold)">completely free for all registered participants</strong>. During registration, simply select "Yes" for accommodation so we can arrange the right number of spots. There is no extra charge for anyone.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-question"><span class="faq-q-text">How is payment made?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>Payment is made via UPI. After submitting your registration form, you will be redirected to the payment page where you can scan the QR code or use any UPI app to complete payment. Your registration is confirmed only after successful payment.</p></div>
+    <div class="faq-answer"><p>Payment is made via UPI. After filling your registration form, you are redirected to the payment page which shows a QR code pre-loaded with your pass amount. Scan it with any UPI app (Google Pay, PhonePe, Paytm), complete the payment, then enter the 12-digit UTR number shown in your payment confirmation to finalise registration.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-question"><span class="faq-q-text">Will I receive a confirmation after registering?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>Yes — after successful payment, you will receive a confirmation email with all your registration details, your unique Registration ID (EB26-XXXX), and a personal QR code that serves as your entry pass to the event.</p></div>
+    <div class="faq-answer"><p>Yes — after your payment UTR is verified, you will receive a confirmation email with your Registration ID (EB26-XXXX), your pass details, and a personal QR code that serves as your entry pass at the event. Just show it at the registration desk.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question"><span class="faq-q-text">Is the registration fee refundable?</span><span class="faq-icon">+</span></div>
+    <div class="faq-answer"><p><strong style="color:#fc8181">No — payment is strictly non-refundable</strong> once completed, under any circumstances including absence, withdrawal, or cancellation by the participant. Please register only if you are certain you can attend.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-question"><span class="faq-q-text">What should I bring on the day of the event?</span><span class="faq-icon">+</span></div>
-    <div class="faq-answer"><p>Bring your college ID card and report to the registration desk by 8:30 AM on April 4th. Your confirmation email with the QR code will be verified at the desk. That's all you need!</p></div>
+    <div class="faq-answer"><p>Carry your college ID card and report to the registration desk by 8:30 AM on April 4th. Show your confirmation email QR code for instant check-in. That's all you need!</p></div>
   </div>
 
 </div>
@@ -205,7 +217,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logos-row">
-        <img src="../assets/eeesa_logo.jpg" alt="EEESA" class="footer-logo-img"/>
+        <img src="../assets/eeesa_logo.png" alt="EEESA" class="footer-logo-img"/>
         <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze" class="footer-logo-img"/>
         <img src="../assets/svu_logo.webp" alt="SVU" class="footer-logo-img svu"/>
       </div>

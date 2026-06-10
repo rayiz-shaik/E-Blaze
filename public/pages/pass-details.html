@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pass Details | E-Blaze 2K26</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* Pass detail hero */
+  .pass-detail-hero{
+    padding:calc(var(--nav-h,64px) + 32px) clamp(1rem,3vw,2rem) 2.5rem;
+    text-align:center;position:relative;overflow:hidden;
+    border-bottom:1px solid var(--border,rgba(245,197,24,0.18));
+  }
+  .pass-detail-hero::before{content:'';position:absolute;inset:0;pointer-events:none;}
+  .hero-spark::before{background:radial-gradient(ellipse at center top,rgba(79,163,224,0.08),transparent 65%);}
+  .hero-pulse::before{background:radial-gradient(ellipse at center top,rgba(245,197,24,0.08),transparent 65%);}
+  .hero-surge::before{background:radial-gradient(ellipse at center top,rgba(159,122,234,0.08),transparent 65%);}
+
+  .pass-detail-icon{font-size:3.5rem;margin-bottom:0.5rem;}
+  .pass-detail-name{font-family:var(--font-display,Cinzel,serif);font-size:clamp(1.5rem,5vw,2.5rem);font-weight:900;letter-spacing:3px;margin-bottom:0.3rem;}
+  .name-spark{color:#4fa3e0;} .name-pulse{color:var(--gold,#f5c518);} .name-surge{color:#9f7aea;}
+  .pass-detail-tagline{font-family:var(--font-mono,monospace);font-size:0.72rem;color:#8a7d60;letter-spacing:2px;margin-bottom:1rem;}
+  .pass-detail-price{font-family:var(--font-display,Cinzel,serif);font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--gold,#f5c518);}
+  .pass-original-price{font-family:var(--font-mono,monospace);font-size:0.9rem;color:#8a7d60;text-decoration:line-through;margin-left:0.5rem;}
+
+  /* Features section */
+  .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.7rem;max-width:700px;margin:2rem auto;}
+  .feature-item{
+    display:flex;gap:0.7rem;align-items:flex-start;
+    background:rgba(245,197,24,0.03);border:1px solid var(--border,rgba(245,197,24,0.12));
+    padding:0.9rem 1.1rem;
+  }
+  .fi-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+  .fi-text{font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.9rem;color:#e8dfc8;line-height:1.55;}
+  .fi-text strong{color:#fff;}
+  .feature-item.highlight{border-color:rgba(245,197,24,0.3);background:rgba(245,197,24,0.05);}
+
+  /* Free perks bar */
+  .free-perks{
+    display:flex;gap:0.8rem;flex-wrap:wrap;justify-content:center;
+    padding:1rem 1.5rem;
+    background:rgba(34,163,85,0.04);
+    border-top:1px solid rgba(34,163,85,0.15);
+    border-bottom:1px solid rgba(34,163,85,0.15);
+  }
+  .free-perk{font-family:var(--font-mono,monospace);font-size:0.65rem;color:#22a355;letter-spacing:1px;display:flex;align-items:center;gap:0.3rem;}
+
+  /* Registration form */
+  .form-wrap{max-width:680px;margin:0 auto;padding:2.5rem clamp(1rem,3vw,2rem) 3rem;}
+  .form-card{background:var(--card-bg,#0c0c0c);border:1px solid var(--border,rgba(245,197,24,0.18));}
+  .form-card-header{padding:1.2rem 1.6rem;border-bottom:1px solid var(--border,rgba(245,197,24,0.12));}
+  .form-card-title{font-family:var(--font-display,Cinzel,serif);font-size:0.9rem;font-weight:700;color:#fff;letter-spacing:2px;}
+  .form-card-sub{font-family:var(--font-mono,monospace);font-size:0.62rem;color:#8a7d60;margin-top:0.2rem;letter-spacing:1px;}
+  .form-body{padding:1.5rem 1.6rem;display:flex;flex-direction:column;gap:1rem;}
+
+  /* Event & workshop selection chips */
+  .chip-pool{display:flex;flex-wrap:wrap;gap:0.45rem;padding:0.8rem;background:var(--dark3,#111);border:1px solid var(--border,rgba(245,197,24,0.18));}
+  .chip{
+    font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.84rem;font-weight:600;
+    color:#8a7d60;background:transparent;border:1px solid var(--border,rgba(245,197,24,0.18));
+    padding:0.35rem 0.8rem;cursor:pointer;transition:all 0.2s;
+  }
+  .chip:hover{color:var(--gold,#f5c518);border-color:rgba(245,197,24,0.45);}
+  .chip.selected{color:#000;background:var(--gold,#f5c518);border-color:var(--gold,#f5c518);}
+  .chip.ws-chip.selected{background:var(--gold,#f5c518);border-color:var(--gold,#f5c518);color:#000;}
+  .chip-count{font-family:var(--font-mono,monospace);font-size:0.62rem;color:#8a7d60;margin-top:0.3rem;letter-spacing:1px;}
+  .chip-warn{display:none;font-family:var(--font-mono,monospace);font-size:0.65rem;color:#fc8181;padding:0.35rem 0.6rem;border:1px solid rgba(252,129,129,0.3);background:rgba(252,129,129,0.05);margin-top:0.3rem;}
+
+  /* Policy box */
+  .policy-box{display:flex;flex-direction:column;gap:0.5rem;padding:1rem 1.2rem;background:rgba(245,197,24,0.025);border:1px solid rgba(245,197,24,0.12);}
+  .policy-line{display:flex;gap:0.5rem;font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.84rem;color:#8a7d60;line-height:1.7;}
+
+  /* Submit */
+  .submit-btn{
+    font-family:var(--font-display,Cinzel,serif);font-size:0.92rem;font-weight:700;letter-spacing:2px;
+    color:#000;border:none;padding:0.9rem 2rem;cursor:pointer;width:100%;
+    clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%);
+    transition:all 0.3s;
+  }
+  .submit-spark{background:linear-gradient(135deg,#1a6fc4,#4fa3e0);color:#fff;}
+  .submit-pulse{background:linear-gradient(135deg,var(--gold,#f5c518),#f08030);}
+  .submit-surge{background:linear-gradient(135deg,#9f7aea,var(--gold,#f5c518));}
+  .submit-btn:hover{filter:brightness(1.12);box-shadow:0 0 18px rgba(245,197,24,0.25);}
+  .submit-btn:disabled{opacity:0.5;cursor:not-allowed;}
+
+  .err-box{display:none;background:rgba(229,62,62,0.07);border:1px solid rgba(229,62,62,0.3);padding:0.8rem 1rem;font-family:var(--font-mono,monospace);font-size:0.7rem;color:#fc8181;letter-spacing:1px;line-height:1.8;}
+
+  @media(max-width:580px){.features-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-brand-left" onclick="location.href='../index.html'">
+    <img src="../assets/eeesa_logo.png" alt="EEESA"/>
+    <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
+  </div>
+  <div class="nav-center-group">
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="events.html" class="nav-link">Events</a>
+      <a href="workshops.html" class="nav-link">Workshops</a>
+      <a href="gallery.html" class="nav-link">Glimpses</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-logo-center" onclick="location.href='../index.html'">
+      <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze"/>
+      <div class="nav-logo-center-text"><span>E-BLAZE</span> 2K26</div>
+    </div>
+  </div>
+  <a href="register.html" class="nav-reg-btn">Register</a>
+  <div class="nav-brand-right" onclick="window.open('https://www.svuce.edu.in','_blank')">
+    <div class="nav-brand-right-text"><span class="t1">SVUCE</span><span class="t2">Tirupati</span></div>
+    <img src="../assets/svu_logo.webp" alt="SVU"/>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-nav-close" id="mobile-close">✕</button>
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="events.html" class="nav-link">Events</a>
+  <a href="workshops.html" class="nav-link">Workshops</a>
+  <a href="gallery.html" class="nav-link">Glimpses</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+  <a href="register.html" class="nav-reg-btn" style="margin-top:1rem;text-align:center;display:block;">← Back to Passes</a>
+</div>
+
+<!-- Pass hero — filled by JS -->
+<div class="pass-detail-hero" id="pass-hero">
+  <div class="pass-detail-icon" id="ph-icon">⚡</div>
+  <div class="pass-detail-name" id="ph-name">Loading...</div>
+  <div class="pass-detail-tagline" id="ph-tagline"></div>
+  <div style="display:flex;align-items:baseline;gap:0.5rem;justify-content:center;margin-bottom:1.5rem;">
+    <div class="pass-detail-price" id="ph-price">₹—</div>
+    <div class="pass-original-price" id="ph-original" style="display:none"></div>
+  </div>
+  <a href="register.html" style="font-family:var(--font-mono,monospace);font-size:0.65rem;color:#8a7d60;letter-spacing:2px;">← Change pass</a>
+</div>
+
+<!-- Free perks bar -->
+<div class="free-perks">
+  <span class="free-perk">🍽️ Refreshments &amp; Food — FREE</span>
+  <span class="free-perk">🏠 Accommodation — FREE (FREE for all</span>
+  
+  <span class="free-perk">🎭 Show Your Talent — FREE</span>
+</div>
+
+<!-- Features detail -->
+<div style="padding:2rem clamp(1rem,3vw,2rem) 1rem;max-width:800px;margin:0 auto;">
+  <div style="font-family:var(--font-display,Cinzel,serif);font-size:0.82rem;color:#8a7d60;letter-spacing:3px;text-align:center;margin-bottom:1.2rem;">WHAT'S INCLUDED</div>
+  <div class="features-grid" id="features-grid"><!-- filled by JS --></div>
+</div>
+
+<!-- Registration Form -->
+<div class="form-wrap">
+  <div class="form-card">
+    <div class="form-card-header">
+      <div class="form-card-title" id="form-card-title">// REGISTER — E-BLAZE 2K26</div>
+      <div class="form-card-sub">Fill in your details and select your preferences below</div>
+    </div>
+    <div class="form-body" id="reg-form">
+
+      <!-- 01 Personal -->
+      <div class="form-section-label">01 · PERSONAL DETAILS</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" id="reg-name" placeholder="Your full name"/></div>
+        <div class="form-group"><label class="form-label">Roll Number *</label><input type="text" class="form-input" id="reg-roll" placeholder="College roll number"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Email Address *</label><input type="email" class="form-input" id="reg-email" placeholder="valid@email.com"/></div>
+        <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" id="reg-phone" placeholder="10-digit mobile" maxlength="10"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">College Name *</label><input type="text" class="form-input" id="reg-college" placeholder="Your college / university"/></div>
+        <div class="form-group"><label class="form-label">Department *</label>
+          <select class="form-select" id="reg-dept">
+            <option value="">Select Department</option>
+            <option>EEE</option><option>ECE</option><option>CSE</option>
+            <option>Mechanical</option><option>Civil</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Year of Study *</label>
+          <select class="form-select" id="reg-year">
+            <option value="">Select Year</option>
+            <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Gender</label>
+          <select class="form-select" id="reg-gender">
+            <option value="">Prefer not to say</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">How did you hear about E-Blaze? *</label>
+        <select class="form-select" id="reg-source">
+          <option value="">Select an option</option>
+          <option value="site">Online — through this website</option>
+          <option value="instagram">Through Instagram (@e_blaze_2k26_)</option>
+          <option value="campaigns">Through campus / outreach campaigns</option>
+          <option value="college">Through your college</option>
+          <option value="friends">Through friends or seniors</option>
+        </select>
+      </div>
+
+      <!-- 02 Events — shown/hidden based on pass -->
+      <div id="events-section">
+        <div class="form-section-label" id="events-label">02 · SELECT YOUR EVENT PREFERENCES <span style="font-size:0.58rem;color:var(--text-dim);" id="events-sublabel"></span></div>
+        <div style="font-family:var(--font-mono);font-size:0.65rem;color:#8a7d60;line-height:1.8;padding:0.5rem 0.8rem;background:rgba(245,197,24,0.02);border:1px solid var(--border);margin-bottom:0.6rem;">
+          ℹ️ &nbsp;Click events in your preferred order. 1st click = 1st choice. Max as per your pass.
+        </div>
+        <div class="chip-pool" id="event-pool"></div>
+        <div id="event-pref-list" style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.5rem;"></div>
+        <div class="chip-count" id="event-count">0 selected</div>
+        <div class="chip-warn" id="event-warn">Maximum event preferences reached</div>
+        <input type="hidden" id="events-hidden" value="[]"/>
+      </div>
+
+      <!-- 03 Workshop — shown only for Pulse/Surge -->
+      <div id="workshop-section" style="display:none;">
+        <div class="form-section-label" id="ws-label">03 · SELECT WORKSHOP(S) <span style="font-size:0.58rem;color:var(--text-dim);" id="ws-sublabel"></span></div>
+        <div class="chip-pool" id="ws-pool"></div>
+        <div class="chip-count" id="ws-count">0 selected</div>
+        <div class="chip-warn" id="ws-warn">Maximum workshops for your pass reached</div>
+        <input type="hidden" id="ws-hidden" value="[]"/>
+      </div>
+
+
+      <!-- 04 Accommodation -->
+      <div id="accommodation-section">
+        <div class="form-section-label">04 · ACCOMMODATION <span style="font-size:0.58rem;color:var(--text-dim);">Optional — let us know so we can arrange</span></div>
+        <div style="font-family:var(--font-mono);font-size:0.65rem;color:#8a7d60;line-height:1.8;padding:0.5rem 0.8rem;background:rgba(245,197,24,0.02);border:1px solid var(--border,rgba(245,197,24,0.18));margin-bottom:0.6rem;">
+          🏠 &nbsp;Accommodation &amp; food are <strong style="color:#22a355">FREE for all participants</strong>. Select below only if you need it so we can plan arrangements.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;padding:0.8rem;background:var(--dark3,#111);border:1px solid var(--border,rgba(245,197,24,0.18));">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.9rem;color:#e8dfc8;cursor:pointer;">
+            <input type="radio" name="accommodation" id="accom-no" value="no" checked style="accent-color:var(--gold,#f5c518);width:15px;height:15px;"/>
+            No — I will manage my own accommodation
+          </label>
+          <label style="display:flex;align-items:center;gap:0.5rem;font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.9rem;color:#e8dfc8;cursor:pointer;">
+            <input type="radio" name="accommodation" id="accom-yes" value="yes" style="accent-color:var(--gold,#f5c518);width:15px;height:15px;"/>
+            Yes — I need accommodation &amp; food at SVUCE <span style="font-family:var(--font-mono,monospace);font-size:0.65rem;color:#22a355;margin-left:0.4rem;">(FREE)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Policy -->
+      <div class="policy-box">
+        <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--gold);letter-spacing:2px;padding-bottom:0.4rem;border-bottom:1px solid rgba(245,197,24,0.1);">IMPORTANT — PLEASE READ</div>
+        <div class="policy-line"><span style="color:var(--gold);flex-shrink:0">⚡</span><span>After submitting, you will be redirected to the payment page. Registration is confirmed <strong style="color:#fff">only after successful payment.</strong></span></div>
+        <div class="policy-line"><span style="color:#fc8181;flex-shrink:0">⚠️</span><span><strong style="color:#fc8181">Payment is strictly non-refundable.</strong> No refunds under any circumstances including absence or withdrawal.</span></div>
+        <div class="policy-line"><span style="color:#fc8181;flex-shrink:0">🚫</span><span><strong style="color:#fc8181">Zero tolerance for cheating or unfair practices.</strong> Registration cancelled immediately with no refund — no exceptions.</span></div>
+        <div class="policy-line"><span style="color:#22a355;flex-shrink:0">✅</span><span>By submitting, you confirm all details are accurate and agree to these terms.</span></div>
+      </div>
+
+      <!-- Errors -->
+      <div class="err-box" id="form-errors"></div>
+
+      <!-- Submit -->
+      <button class="submit-btn" id="submit-btn" onclick="handlePassRegister()">⚡ PROCEED TO PAYMENT →</button>
+
+    </div><!-- form-body -->
+  </div><!-- form-card -->
+</div><!-- form-wrap -->
+
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logos-row">
+        <img src="../assets/eeesa_logo.png" alt="EEESA" class="footer-logo-img"/>
+        <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze" class="footer-logo-img"/>
+        <img src="../assets/svu_logo.webp" alt="SVU" class="footer-logo-img svu"/>
+      </div>
+      <div class="footer-logo-title">⚡ E-BLAZE 2K26</div>
+      <div class="footer-tagline">EEESA · SVUCE, Tirupati</div>
+    </div>
+    <div class="footer-links-group">
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <a href="../index.html">Home</a><a href="events.html">Events</a>
+        <a href="workshops.html">Workshops</a><a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Connect</div>
+        <a href="https://www.instagram.com/e_blaze_2k26_" target="_blank" class="social-link">📸 @e_blaze_2k26_</a>
+        <a href="/cdn-cgi/l/email-protection#3d585f515c475813585858134e4b485e587d5a505c5451135e5250" class="social-link">✉️ &nbsp;<span class="__cf_email__" data-cfemail="debbbcb2bfa4bbf0bbbbbbf0ada8abbdbb9eb9b3bfb7b2f0bdb1b3">[email&#160;protected]</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 E-Blaze | EEESA, SVUCE · All Rights Reserved</span>
+    <span>Designed with ⚡ by EEESA Tech Team</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../js/main.js"></script>
+<script>
+(function(){
+'use strict';
+var API = window.location.origin;
+
+// ── Pass config ───────────────────────────────────────────────
+var PASSES = {
+  spark: { name:'The Spark', icon:'⚡', price:349, originalPrice:400, original:'₹400',
+    tagline:'Your entry into the E-Blaze universe',
+    nameClass:'name-spark', heroClass:'hero-spark', submitClass:'submit-spark',
+    maxEvents:4, maxWorkshops:0,
+    features:[
+      {icon:'🎟️',text:'<strong>Full festival entry</strong> — explore everything at E-Blaze 2K26'},
+      {icon:'🏆',text:'Participate in <strong>4 selected events</strong> of your choice'},
+      {icon:'🍽️',text:'<strong>Refreshments &amp; food</strong> — completely FREE'},
+      {icon:'🏠',text:'<strong>Accommodation</strong> — FREE for all (FREE for all'},
+      {icon:'🎭',text:'<strong>Show Your Talent</strong> — open stage, free entry'},
+    ]
+  },
+  pulse: { name:'The Pulse', icon:'💥', price:399, originalPrice:500, original:'₹500', allowedWorkshops:['PCB Design','RPS Design'],
+    tagline:'Everything in Spark, amplified with a workshop',
+    nameClass:'name-pulse', heroClass:'hero-pulse', submitClass:'submit-pulse',
+    maxEvents:3, maxWorkshops:1,
+    features:[
+      {icon:'✅',text:'<strong>All benefits of The Spark</strong> pass'},
+      {icon:'🏆',text:'Participate in <strong>3 selected events</strong>'},
+      {icon:'🛠️',text:'Join <strong>1 selected workshop</strong> with SVU participation certificate'},
+      {icon:'🎁',text:'Exclusive <strong>E-Blaze goodies</strong>'},
+      {icon:'🍽️',text:'<strong>Refreshments &amp; food</strong> — FREE'},
+      {icon:'🏠',text:'<strong>Accommodation</strong> — FREE (FREE for all'},
+      {icon:'🎭',text:'<strong>Show Your Talent</strong> — free entry'},
+    ]
+  },
+  surge: { name:'The Surge', icon:'🚀', price:499, originalPrice:650, original:'₹650', allowedWorkshops:['PCB Design','RPS Design','IoT Bootcamp'],
+    tagline:'The complete E-Blaze experience — nothing left out',
+    nameClass:'name-surge', heroClass:'hero-surge', submitClass:'submit-surge',
+    maxEvents:5, maxWorkshops:2,
+    features:[
+      {icon:'✅',text:'<strong>All benefits of The Pulse</strong> pass'},
+      {icon:'🏆',text:'Participate in <strong>5 selected events</strong>'},
+      {icon:'🛠️',text:'Join <strong>2 selected workshops</strong> (2 SVU certificates)'},
+      {icon:'🎁',text:'Exclusive <strong>exclusive E-Blaze goodies</strong>'},
+      {icon:'⭐',text:'<strong>Best value</strong> — original price ₹650, yours at ₹599'},
+      {icon:'🍽️',text:'<strong>Refreshments &amp; food</strong> — FREE'},
+      {icon:'🏠',text:'<strong>Accommodation</strong> — FREE (FREE for all'},
+      {icon:'🎭',text:'<strong>Show Your Talent</strong> — free entry'},
+    ]
+  }
+};
+
+var EVENTS = [
+  'Tech Hunt','Circuit Mania','Project Expo','Code Craft Fusion',
+  'Ideathon','Paper Presentation','Know Your Branch','E-Sports'
+];
+var WORKSHOPS = ['PCB Design','RPS Design','IoT Bootcamp'];
+
+// Read ?pass= from URL
+var passKey = new URLSearchParams(window.location.search).get('pass') || 'spark';
+if(!PASSES[passKey]) passKey='spark';
+var pass = PASSES[passKey];
+
+// ── Render hero ───────────────────────────────────────────────
+document.getElementById('ph-icon').textContent    = pass.icon;
+document.getElementById('ph-name').textContent    = pass.name;
+document.getElementById('ph-name').className      = 'pass-detail-name '+pass.nameClass;
+document.getElementById('ph-tagline').textContent = pass.tagline;
+document.getElementById('ph-price').textContent   = '₹'+pass.price;
+document.getElementById('pass-hero').className    = 'pass-detail-hero '+pass.heroClass;
+document.getElementById('form-card-title').textContent = '// REGISTER — '+pass.name.toUpperCase()+' · E-BLAZE 2K26';
+document.getElementById('submit-btn').className   = 'submit-btn '+pass.submitClass;
+if(pass.original){
+  var oel=document.getElementById('ph-original');
+  oel.textContent=pass.original; oel.style.display='inline';
+}
+document.title = pass.name+' — Register | E-Blaze 2K26';
+
+// ── Features ──────────────────────────────────────────────────
+var fg = document.getElementById('features-grid');
+pass.features.forEach(function(f){
+  var div=document.createElement('div');
+  div.className='feature-item';
+  div.innerHTML='<span class="fi-icon">'+f.icon+'</span><span class="fi-text">'+f.text+'</span>';
+  fg.appendChild(div);
+});
+
+// ── Event preference chips ────────────────────────────────────
+var evPrefs=[], evMax=pass.maxEvents;
+var evPool=document.getElementById('event-pool');
+document.getElementById('events-label').innerHTML =
+  '02 · SELECT EVENT PREFERENCES <span style="font-size:0.58rem;color:var(--text-dim);">Pick up to '+evMax+' in preferred order</span>';
+
+EVENTS.forEach(function(ev){
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='chip'; btn.textContent=ev;
+  btn.setAttribute('data-ev',ev);
+  btn.addEventListener('click',function(){
+    if(evPrefs.indexOf(ev)!==-1){removeEv(ev);}else{addEv(ev);}
+  });
+  evPool.appendChild(btn);
+});
+function addEv(ev){
+  if(evPrefs.indexOf(ev)!==-1)return;
+  if(evPrefs.length>=evMax){
+    document.getElementById('event-warn').style.display='block';return;
+  }
+  document.getElementById('event-warn').style.display='none';
+  evPrefs.push(ev); renderEvs();
+}
+function removeEv(ev){
+  evPrefs=evPrefs.filter(function(e){return e!==ev;});
+  document.getElementById('event-warn').style.display='none';
+  renderEvs();
+}
+function medals(i){return i===0?' ':i===1?' ':i===2?' ':'';}
+function renderEvs(){
+  evPool.querySelectorAll('.chip').forEach(function(c){
+    c.classList.toggle('selected',evPrefs.indexOf(c.getAttribute('data-ev'))!==-1);
+  });
+  var list=document.getElementById('event-pref-list');
+  list.innerHTML='';
+  evPrefs.forEach(function(ev,i){
+    var row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:0.6rem;padding:0.45rem 0.7rem;background:rgba(245,197,24,0.05);border:1px solid rgba(245,197,24,0.18);animation:prefIn 0.18s ease;';
+    row.innerHTML='<span style="font-family:var(--font-display);font-size:0.8rem;font-weight:900;color:var(--gold);width:26px;flex-shrink:0">'+(i+1)+medals(i)+'</span>'+
+      '<span style="font-family:var(--font-body);font-size:0.88rem;color:#fff;flex:1">'+ev+'</span>'+
+      '<button type="button" style="font-family:var(--font-mono);font-size:0.68rem;color:#8a7d60;background:none;border:1px solid var(--border);padding:2px 7px;cursor:pointer;" data-rem="'+ev+'">✕</button>';
+    list.appendChild(row);
+    row.querySelector('[data-rem]').addEventListener('click',function(){removeEv(ev);});
+  });
+  document.getElementById('event-count').textContent=evPrefs.length+' / '+evMax+' preferences selected';
+  document.getElementById('events-hidden').value=JSON.stringify(evPrefs);
+}
+renderEvs();
+
+// ── Workshop chips ────────────────────────────────────────────
+var wsSelected=[], wsMax=pass.maxWorkshops;
+if(wsMax>0){
+  document.getElementById('workshop-section').style.display='block';
+  document.getElementById('ws-label').innerHTML=
+    '03 · SELECT WORKSHOP(S) <span style="font-size:0.58rem;color:var(--text-dim);">Choose '+wsMax+' workshop'+(wsMax>1?'s':'')+' (SVU Certificate included)</span>';
+  var wsPool=document.getElementById('ws-pool');
+  var allowedWS = pass.allowedWorkshops || WORKSHOPS;
+  allowedWS.forEach(function(ws){
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='chip ws-chip'; btn.textContent=ws;
+    btn.setAttribute('data-ws',ws);
+    btn.addEventListener('click',function(){
+      if(wsSelected.indexOf(ws)!==-1){
+        wsSelected=wsSelected.filter(function(w){return w!==ws;});
+      } else {
+        if(wsSelected.length>=wsMax){document.getElementById('ws-warn').style.display='block';return;}
+        wsSelected.push(ws);
+        document.getElementById('ws-warn').style.display='none';
+      }
+      renderWs();
+    });
+    wsPool.appendChild(btn);
+  });
+  function renderWs(){
+    wsPool.querySelectorAll('.chip').forEach(function(c){
+      c.classList.toggle('selected',wsSelected.indexOf(c.getAttribute('data-ws'))!==-1);
+    });
+    document.getElementById('ws-count').textContent=wsSelected.length+' / '+wsMax+' workshop'+(wsMax>1?'s':'')+' selected';
+    document.getElementById('ws-hidden').value=JSON.stringify(wsSelected);
+  }
+  renderWs();
+}
+
+// ── Form submit ───────────────────────────────────────────────
+window.handlePassRegister = async function(){
+  var errBox=document.getElementById('form-errors');
+  errBox.style.display='none';
+  var btn=document.getElementById('submit-btn');
+
+  var name=document.getElementById('reg-name').value.trim();
+  var roll=document.getElementById('reg-roll').value.trim();
+  var email=document.getElementById('reg-email').value.trim();
+  var phone=document.getElementById('reg-phone').value.trim();
+  var college=document.getElementById('reg-college').value.trim();
+  var dept=document.getElementById('reg-dept').value;
+  var year=document.getElementById('reg-year').value;
+  var source=document.getElementById('reg-source').value;
+  var gender=document.getElementById('reg-gender').value;
+  var events=JSON.parse(document.getElementById('events-hidden').value||'[]');
+  var workshops=JSON.parse(document.getElementById('ws-hidden').value||'[]');
+
+  var errs=[];
+  if(!name)errs.push('Full name is required');
+  if(!roll)errs.push('Roll number is required');
+  if(!college)errs.push('College name is required');
+  if(!dept)errs.push('Department is required');
+  if(!year)errs.push('Year of study is required');
+  if(!source)errs.push('Please tell us how you heard about E-Blaze');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))errs.push('Valid email address is required');
+  if(!/^[6-9]\d{9}$/.test(phone.replace(/[\s-]/g,'')))errs.push('Valid 10-digit phone number is required');
+  if(wsMax>0 && workshops.length===0)errs.push('Please select at least 1 workshop — it is included with your pass');
+  if(wsMax>0 && workshops.length>wsMax)errs.push('Maximum '+wsMax+' workshop'+(wsMax>1?'s':'')+' for this pass');
+
+  if(errs.length){
+    errBox.innerHTML=errs.map(function(e){return '• '+e;}).join('<br>');
+    errBox.style.display='block';
+    errBox.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  btn.textContent='⏳ Submitting...'; btn.disabled=true;
+
+  try{
+    var resp=await fetch(API+'/api/register',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name,rollNumber:roll,email,phone,college,
+        department:dept,yearOfStudy:year,gender,heardVia:source,
+        accommodation:document.querySelector('input[name="accommodation"]:checked')?.value||'no',
+        events,
+        workshops:workshops.map(function(w){
+          // Map display name back to ID
+          var map={'PCB Design':'pcb','RPS Design':'rps','IoT Bootcamp':'iot'};
+          return map[w]||w.toLowerCase().replace(/\s+/g,'-');
+        }),
+        passType:passKey,
+        totalFee:pass.price,
+      })
+    });
+    var data=await resp.json();
+    if(data.success){
+      window.location.href='payment.html?id='+data.registrationId+'&fee='+pass.price+'&name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email)+'&pass='+encodeURIComponent(pass.name);
+    } else {
+      errBox.innerHTML='• '+(data.errors?data.errors.join('<br>• '):data.message);
+      errBox.style.display='block';
+      btn.textContent='⚡ PROCEED TO PAYMENT →'; btn.disabled=false;
+    }
+  } catch(e){
+    errBox.innerHTML='• Network error. Please check connection and try again.';
+    errBox.style.display='block';
+    btn.textContent='⚡ PROCEED TO PAYMENT →'; btn.disabled=false;
+  }
+};
+ 
+})();
+</script>
+<style>@keyframes prefIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}</style>
+</body>
+</html>

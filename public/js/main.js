@@ -1,7 +1,8 @@
 /* main.js — E-Blaze 2K26 */
 
-// ── API base — change this when deploying ─────────────────
-const API_BASE = 'http://localhost:3000'; // e.g. https://your-app.onrender.com
+// ── API base — auto-detects: works on localhost AND on eblaze.online ──────
+// No need to change this manually — it reads the current site's URL
+const API_BASE = window.location.origin;
 
 // ── Countdown ─────────────────────────────────────────────
 const EVENT_DATE = new Date('2026-04-04T08:00:00');
@@ -81,31 +82,68 @@ document.querySelectorAll('.filter-btn').forEach(b=>{
 
 // ── Fee calculator ────────────────────────────────────────
 // Updated pricing: base 99, accom 100, each workshop 150
-const FEES={base:99,accom:100,workshops:{pcb:150,inverter:150,iot:150,none:0}};
+// Workshop bundle pricing: 1 = ₹200, 2 = ₹350
+const FEES={base:99,accom:100,workshop1:200,workshop2:350};
 
 function calcFee(){
   const feeEl=document.getElementById('fee-amount'),noteEl=document.getElementById('fee-note');
   if(!feeEl)return;
   const accom=document.querySelector('input[name="accommodation"]:checked')?.value||'no';
-  // Workshops — allow up to 2, collect all checked
   const wsChecked=[...document.querySelectorAll('input[name="workshop"]:checked')].map(r=>r.value).filter(v=>v!=='none');
   let total=FEES.base;
-  let notes=['Events access'];
-  if(accom==='yes'){total+=FEES.accom;notes.push('food & accommodation');}
-  wsChecked.forEach(w=>{total+=FEES.workshops[w]||150;});
-  if(wsChecked.length)notes.push(wsChecked.map(w=>w.toUpperCase()).join(' + ')+' workshop'+(wsChecked.length>1?'s':''));
+  let notes=['Events access ₹99'];
+  if(accom==='yes'){total+=FEES.accom;notes.push('food & accommodation ₹100');}
+  if(wsChecked.length===1){total+=FEES.workshop1;notes.push('1 workshop ₹200');}
+  else if(wsChecked.length===2){total+=FEES.workshop2;notes.push('2 workshops bundle ₹350 (save ₹50)');}
   feeEl.textContent=`₹${total}`;
-  if(noteEl)noteEl.textContent='Includes: '+notes.join(', ');
+  if(noteEl)noteEl.textContent='Includes: '+notes.join(' + ');
 }
 document.querySelectorAll('input[name="workshop"],input[name="accommodation"]').forEach(el=>el.addEventListener('change',calcFee));
 if(document.getElementById('fee-amount'))calcFee();
 
 // ── Contact form ──────────────────────────────────────────
-window.handleContact=function(){
-  const name=document.getElementById('cf-name'),email=document.getElementById('cf-email');
-  if(!name||!email)return;
-  if(!name.value.trim()||!isEmail(email.value)){if(!name.value.trim())name.style.borderColor='#ff6b6b';if(!isEmail(email.value))email.style.borderColor='#ff6b6b';return;}
-  const s=document.getElementById('contact-success');if(s)s.style.display='block';
+window.handleContact=async function(){
+  const nameEl=document.getElementById('cf-name');
+  const emailEl=document.getElementById('cf-email');
+  const subjectEl=document.getElementById('cf-subject');
+  const msgEl=document.getElementById('cf-message');
+  const btn=document.getElementById('contact-submit-btn');
+  const successEl=document.getElementById('contact-success');
+  const errEl=document.getElementById('contact-error');
+  if(!nameEl||!emailEl)return;
+  // Clear previous state
+  if(errEl)errEl.style.display='none';
+  nameEl.style.borderColor=''; emailEl.style.borderColor='';
+  // Validate
+  let hasErr=false;
+  if(!nameEl.value.trim()){nameEl.style.borderColor='#ff6b6b';hasErr=true;}
+  if(!isEmail(emailEl.value)){emailEl.style.borderColor='#ff6b6b';hasErr=true;}
+  if(hasErr)return;
+  // Send
+  if(btn){btn.textContent='Sending...';btn.disabled=true;}
+  try{
+    const resp=await fetch(`${API_BASE}/api/contact`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:nameEl.value.trim(),
+        email:emailEl.value.trim(),
+        subject:subjectEl?.value||'General Enquiry',
+        message:msgEl?.value.trim()||'(no message)'
+      })
+    });
+    const data=await resp.json();
+    if(data.success){
+      if(successEl)successEl.style.display='block';
+      nameEl.value='';emailEl.value='';if(subjectEl)subjectEl.value='';if(msgEl)msgEl.value='';
+    } else {
+      if(errEl){errEl.textContent='⚠️ Failed to send. Please email us directly at eblaze.eee.svuce@gmail.com';errEl.style.display='block';}
+    }
+  }catch(e){
+    if(errEl){errEl.textContent='⚠️ Network error. Please email us at eblaze.eee.svuce@gmail.com';errEl.style.display='block';}
+  }finally{
+    if(btn){btn.textContent='Send Message →';btn.disabled=false;}
+  }
 };
 
 // ── Register form submit ──────────────────────────────────
@@ -115,7 +153,8 @@ window.handleRegister=async function(){
   clearFE();
   const f={name:document.getElementById('reg-name')?.value.trim(),rollNumber:document.getElementById('reg-roll')?.value.trim(),email:document.getElementById('reg-email')?.value.trim(),phone:document.getElementById('reg-phone')?.value.trim(),college:document.getElementById('reg-college')?.value.trim(),department:document.getElementById('reg-dept')?.value,yearOfStudy:document.getElementById('reg-year')?.value,gender:document.getElementById('reg-gender')?.value,heardVia:document.getElementById('reg-source')?.value,accommodation:document.querySelector('input[name="accommodation"]:checked')?.value||'no'};
   const wsChecked=[...document.querySelectorAll('input[name="workshop"]:checked')].map(r=>r.value).filter(v=>v!=='none');
-  const events=[...document.querySelectorAll('input[name="event"]:checked')].map(c=>c.value);
+  const evHidden=document.getElementById('events-hidden');
+  const events=evHidden ? JSON.parse(evHidden.value||'[]') : [];
   f.workshops=wsChecked;f.events=events;
   const errs=[];
   if(!f.name)errs.push('Full name is required');
@@ -126,13 +165,17 @@ window.handleRegister=async function(){
   if(!f.department)errs.push('Department is required');
   if(!f.yearOfStudy)errs.push('Year of study is required');
   if(!f.heardVia)errs.push('Please tell us how you heard about E-Blaze');
+  if(wsChecked.length===0){
+    errs.push('Please select at least 1 workshop — it is mandatory for registration');
+    const minW=document.getElementById('ws-min-warning');if(minW)minW.style.display='block';
+  }
   if(wsChecked.length>2)errs.push('You can select a maximum of 2 workshops');
   if(errs.length){if(errBox){errBox.innerHTML=errs.map(e=>`• ${e}`).join('<br>');errBox.style.display='block';errBox.scrollIntoView({behavior:'smooth',block:'center'});}return;}
   if(btn){btn.textContent='⏳ Submitting...';btn.disabled=true;}
   try{
     const resp=await fetch(`${API_BASE}/api/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});
     const data=await resp.json();
-    if(data.success){window.location.href=`payment.html?id=${data.registrationId}&fee=${data.totalFee}&name=${encodeURIComponent(f.name)}`;}
+    if(data.success){window.location.href=`payment.html?id=${data.registrationId}&fee=${data.totalFee}&name=${encodeURIComponent(f.name)}&email=${encodeURIComponent(f.email)}`;}
     else{if(errBox){errBox.innerHTML='• '+(data.errors?data.errors.join('<br>• '):data.message);errBox.style.display='block';}if(btn){btn.textContent='⚡ PROCEED TO PAYMENT →';btn.disabled=false;}}
   }catch(e){if(errBox){errBox.innerHTML='• Network error. Please check connection.';errBox.style.display='block';}if(btn){btn.textContent='⚡ PROCEED TO PAYMENT →';btn.disabled=false;}}
 };

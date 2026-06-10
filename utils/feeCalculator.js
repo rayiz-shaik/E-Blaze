@@ -1,36 +1,36 @@
-// ═══════════════════════════════════════════════
-// feeCalculator.js — Server-side fee calculation
-// ═══════════════════════════════════════════════
-
+// ═══════════════════════════════════════════════════════════════
+// feeCalculator.js
+// Pass-based pricing: Spark ₹399 / Pulse ₹499 / Surge ₹599
+// Fee is determined by passType sent from frontend.
+// If passType is missing (legacy), falls back to totalFee field.
+// ═══════════════════════════════════════════════════════════════
 const config = require('../config/config');
 
-function calculateFee({ accommodation, workshops = [] }) {
-  const fees    = config.fees;
-  let total     = fees.base;
-  const breakdown = [`Events access: ₹${fees.base}`];
+function calculateFee({ passType, totalFee, workshops = [] }) {
+  // Pass-based pricing
+  const pass = config.passes[passType];
+  if (pass) {
+    const wsNames = workshops
+      .map(id => config.workshops.find(w => w.id === id)?.name || id)
+      .join(', ');
+    const breakdown = [
+      `${pass.name} pass`,
+      wsNames ? `Workshops: ${wsNames}` : null,
+    ].filter(Boolean).join(' | ');
 
-  // Accommodation
-  if (accommodation === 'yes') {
-    total += fees.accommodation;
-    breakdown.push(`Food & Accommodation: ₹${fees.accommodation}`);
+    return {
+      totalFee:       pass.price,
+      breakdown,
+      breakdownArray: [breakdown],
+    };
   }
 
-  // Workshops (up to maxWorkshops)
-  const validWorkshops = workshops
-    .filter(w => fees.workshops[w] !== undefined)
-    .slice(0, config.maxWorkshops);
-
-  for (const ws of validWorkshops) {
-    const wsFee = fees.workshops[ws];
-    total += wsFee;
-    const wsName = config.workshops.find(w => w.id === ws)?.name || ws;
-    breakdown.push(`Workshop — ${wsName}: ₹${wsFee}`);
-  }
-
+  // Fallback: use whatever fee the frontend sent
+  const fee = Number(totalFee) || 399;
   return {
-    totalFee: total,
-    breakdown: breakdown.join(' | '),
-    breakdownArray: breakdown,
+    totalFee:       fee,
+    breakdown:      `Registration fee: ₹${fee}`,
+    breakdownArray: [`Registration fee: ₹${fee}`],
   };
 }
 

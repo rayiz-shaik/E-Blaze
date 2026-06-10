@@ -6,6 +6,9 @@
 <link rel="stylesheet" href="css/style.css"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+
+
 </head>
 <body>
 
@@ -20,7 +23,7 @@
       </div>
       <div class="intro-logo-divider"></div>
       <div class="intro-logo-item">
-        <img src="assets/eeesa_logo.jpg" alt="EEESA" class="intro-logo-img"/>
+        <img src="assets/eeesa_logo.png" alt="EEESA" class="intro-logo-img"/>
         <span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--gold);letter-spacing:2px;">EEESA</span>
       </div>
     </div>
@@ -38,7 +41,7 @@
 <!-- ════ NAVBAR ════ -->
 <nav id="navbar">
   <div class="nav-brand-left" onclick="location.href='index.html'">
-    <img src="assets/eeesa_logo.jpg" alt="EEESA"/>
+    <img src="assets/eeesa_logo.png" alt="EEESA"/>
     <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
   </div>
   <div class="nav-center-group">
@@ -55,7 +58,11 @@
       <div class="nav-logo-center-text"><span>E-BLAZE</span> 2K26</div>
     </div>
   </div>
-  <a href="pages/register.html" class="nav-reg-btn">Register</a>
+  <div class="nav-btn-group">
+    <a href="updates.html" class="nav-bell-btn" id="bell-btn" title="Updates &amp; Notices">🔔<span class="bell-badge" id="bell-badge">0</span></a>
+    <a href="participant-portal.html" class="nav-login-btn">Login</a>
+    <a href="pages/register.html" class="nav-reg-btn">Register</a>
+  </div>
   <div class="nav-brand-right" onclick="window.open('https://www.svuce.edu.in','_blank')">
     <div class="nav-brand-right-text"><span class="t1">SVUCE</span><span class="t2">Tirupati</span></div>
     <img src="assets/svu_logo.webp" alt="SVU"/>
@@ -72,6 +79,8 @@
   <a href="pages/about.html" class="nav-link">About Us</a>
   <a href="pages/contact.html" class="nav-link">Contact</a>
   <a href="pages/register.html" class="nav-reg-btn" style="margin-top:1rem;text-align:center;display:block;">⚡ Register Now</a>
+  <a href="participant-portal.html" style="margin-top:0.5rem;text-align:center;display:block;font-family:var(--font-mono,monospace);font-size:0.68rem;letter-spacing:1.5px;color:#fff;background:#4fa3e0;padding:0.55rem 1rem;text-decoration:none;">🎓 Participant Login</a>
+  <a href="updates.html" style="margin-top:0.4rem;text-align:center;display:block;font-family:var(--font-mono,monospace);font-size:0.68rem;letter-spacing:1.5px;color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);padding:0.5rem 1rem;text-decoration:none;">🔔 Updates &amp; Notices</a>
 </div>
 
 <!-- ════ HERO ════ -->
@@ -87,7 +96,7 @@
     <div class="hero-year">2 K 2 6</div>
     <p class="hero-tagline">The Grand Tech Fest of SVUCE · Where Electrons Meet Innovation</p>
     <div class="hero-date-badge">
-      <span>📅</span><span>April 4</span><span style="color:var(--text-dim);font-size:0.8em;">&amp;</span><span>April 5, 2026</span>
+      <span>📅</span><span>April 4</span><span style="color:var(--text-dim);font-size:0.8em;">&amp;</span><span> 5, 2026</span>
     </div>
     <div class="hero-location">📍 &nbsp;EEE Department @ SVUCE, Tirupati, AP</div>
     <div class="countdown-wrapper" id="countdown-wrap">
@@ -135,8 +144,8 @@
     </div>
     <div class="event-card" data-category="Technical">
       <div class="event-icon">⚙️</div>
-      <div class="event-name">Fly Wheels</div>
-      <div class="event-desc">Design and build something that functions on wheels. Engineering creativity meets real-world mechanics.</div>
+      <div class="event-name">Project Expo</div>
+      <div class="event-desc">Showcase your amazing projects at SVUCE — hardware, software, or anything innovative. Display, explain, and inspire!</div>
     </div>
     <div class="event-card" data-category="Technical">
       <div class="event-icon">💻</div>
@@ -169,9 +178,9 @@
     <h2 class="section-title">Hands-on <span class="highlight">Workshops</span></h2>
   </div>
   <div class="workshops-row">
-    <div class="workshop-card"><div class="ws-num">01</div><div class="ws-title">PCB Design</div><div class="ws-details">6+ hrs · SVU Certificate · ₹150</div></div>
-    <div class="workshop-card"><div class="ws-num">02</div><div class="ws-title">Inverter Design</div><div class="ws-details">6+ hrs · SVU Certificate · ₹150</div></div>
-    <div class="workshop-card"><div class="ws-num">03</div><div class="ws-title">IoT Bootcamp</div><div class="ws-details">6+ hrs · SVU Certificate · ₹150</div></div>
+    <div class="workshop-card"><div class="ws-num">01</div><div class="ws-title">PCB Design</div><div class="ws-details">5+ hrs · SVU Certificate</div></div>
+    <div class="workshop-card"><div class="ws-num">02</div><div class="ws-title">RPS Design</div><div class="ws-details">5+ hrs · SVU Certificate</div></div>
+    <div class="workshop-card"><div class="ws-num">03</div><div class="ws-title">IoT Bootcamp</div><div class="ws-details">5+ hrs · SVU Certificate</div></div>
   </div>
   <div style="text-align:center;margin-top:1.8rem">
     <a href="pages/workshops.html" class="outline-btn">See All Workshops →</a>
@@ -183,7 +192,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logos-row">
-        <img src="assets/eeesa_logo.jpg" alt="EEESA" class="footer-logo-img"/>
+        <img src="assets/eeesa_logo.png" alt="EEESA" class="footer-logo-img"/>
         <img src="assets/eblaze_logo.jpeg" alt="E-Blaze" class="footer-logo-img"/>
         <img src="assets/svu_logo.webp" alt="SVU" class="footer-logo-img svu"/>
       </div>
@@ -213,11 +222,12 @@
   </div>
 </footer>
 
+
 <script src="js/intro.js"></script>
 <script src="js/bg-canvas.js"></script>
 <script src="js/main.js"></script>
 <style>
-#hero-title-glitch{animation:glitch 6s infinite;}
+#hero-title-glitch{animation:glitch 5s infinite;}
 @keyframes glitch{0%,93%,100%{text-shadow:none}95%{text-shadow:-2px 0 rgba(245,197,24,0.7),2px 0 rgba(26,111,196,0.7)}96%{text-shadow:2px 0 rgba(245,197,24,0.7),-2px 0 rgba(26,111,196,0.7)}97%{text-shadow:none}}
 </style>
 </body>

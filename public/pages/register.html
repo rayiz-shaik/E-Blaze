@@ -4,13 +4,96 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Register | E-Blaze 2K26</title>
 <link rel="stylesheet" href="../css/style.css"/>
-<link rel="stylesheet" href="../css/pages.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  .passes-section{padding:clamp(2rem,5vw,4rem) clamp(1rem,3vw,2rem) 3rem;max-width:1200px;margin:0 auto;}
+  .passes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+
+  /* Pass card */
+  .pass-card{
+    background:var(--card-bg,#0c0c0c);
+    border:1px solid var(--border,rgba(245,197,24,0.18));
+    display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+    transition:transform 0.3s,border-color 0.3s;
+    cursor:pointer;
+  }
+  .pass-card:hover{transform:translateY(-5px);border-color:rgba(245,197,24,0.45);}
+  .pass-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .pass-spark::before{background:linear-gradient(90deg,#4fa3e0,#1a6fc4);}
+  .pass-pulse::before{background:linear-gradient(90deg,var(--gold),#f08030);}
+  .pass-surge::before{background:linear-gradient(90deg,#9f7aea,var(--gold));}
+
+  /* Popular badge */
+  .popular-badge{
+    position:absolute;top:14px;right:14px;
+    font-family:var(--font-mono);font-size:0.58rem;font-weight:700;
+    color:#000;background:var(--gold);padding:3px 10px;letter-spacing:1px;
+  }
+
+  .pass-header{padding:1.6rem 1.6rem 1rem;border-bottom:1px solid var(--border,rgba(245,197,24,0.12));}
+  .pass-icon{font-size:2rem;margin-bottom:0.5rem;}
+  .pass-name{font-family:var(--font-display,Cinzel,serif);font-size:1.1rem;font-weight:900;color:#fff;letter-spacing:2px;margin-bottom:0.25rem;}
+  .pass-price-row{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.3rem;}
+  .pass-price{font-family:var(--font-display,Cinzel,serif);font-size:2rem;font-weight:900;color:var(--gold,#f5c518);}
+  .pass-original{font-family:var(--font-mono,monospace);font-size:0.8rem;color:#8a7d60;text-decoration:line-through;}
+  .pass-tagline{font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.85rem;color:#8a7d60;}
+
+  .pass-features{padding:1.2rem 1.6rem;flex:1;display:flex;flex-direction:column;gap:0.5rem;}
+  .pass-feature{display:flex;gap:0.5rem;font-family:var(--font-body,Rajdhani,sans-serif);font-size:0.88rem;color:#e8dfc8;line-height:1.5;}
+  .pf-icon{flex-shrink:0;font-size:0.85rem;width:18px;text-align:center;}
+  .pass-feature.dim{color:#8a7d60;}
+
+  .pass-cta{padding:1.2rem 1.6rem;border-top:1px solid var(--border,rgba(245,197,24,0.12));}
+  .pass-btn{
+    display:block;width:100%;text-align:center;
+    font-family:var(--font-display,Cinzel,serif);font-size:0.82rem;font-weight:700;
+    letter-spacing:2px;padding:0.8rem;cursor:pointer;border:none;
+    clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    transition:all 0.3s;text-decoration:none;
+  }
+  .btn-spark{color:#fff;background:linear-gradient(135deg,#1a6fc4,#4fa3e0);}
+  .btn-spark:hover{box-shadow:0 0 18px rgba(79,163,224,0.4);}
+  .btn-pulse{color:#000;background:linear-gradient(135deg,var(--gold,#f5c518),#f08030);}
+  .btn-pulse:hover{box-shadow:0 0 18px rgba(245,197,24,0.4);}
+  .btn-surge{color:#000;background:linear-gradient(135deg,#9f7aea,var(--gold,#f5c518));}
+  .btn-surge:hover{box-shadow:0 0 18px rgba(159,122,234,0.4);}
+
+  /* Perks row */
+  .perks-row{
+    display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+    padding:1.2rem 1.5rem;background:rgba(245,197,24,0.03);
+    border-top:1px solid var(--border,rgba(245,197,24,0.12));
+    border-bottom:1px solid var(--border,rgba(245,197,24,0.12));
+    margin-bottom:2.5rem;
+  }
+  .perk{display:flex;align-items:center;gap:0.4rem;font-family:var(--font-mono,monospace);font-size:0.68rem;color:#8a7d60;letter-spacing:1px;}
+
+  /* Compare table */
+  .compare-section{margin-top:3rem;}
+  .compare-title{font-family:var(--font-display,Cinzel,serif);font-size:1rem;font-weight:700;color:#fff;letter-spacing:2px;text-align:center;margin-bottom:1.2rem;}
+  .compare-title span{color:var(--gold,#f5c518);}
+  .compare-table{width:100%;border-collapse:collapse;font-size:0.85rem;}
+  .compare-table th{font-family:var(--font-mono,monospace);font-size:0.62rem;letter-spacing:2px;color:#8a7d60;padding:0.6rem 1rem;text-align:center;border-bottom:1px solid var(--border,rgba(245,197,24,0.18));}
+  .compare-table th:first-child{text-align:left;}
+  .compare-table td{padding:0.7rem 1rem;border-bottom:1px solid rgba(245,197,24,0.05);font-family:var(--font-body,Rajdhani,sans-serif);color:#e8dfc8;text-align:center;}
+  .compare-table td:first-child{text-align:left;color:#8a7d60;font-size:0.82rem;}
+  .compare-table tr:hover td{background:rgba(245,197,24,0.02);}
+  .ct-yes{color:#22a355;font-weight:700;}
+  .ct-no{color:#8a7d60;opacity:0.45;}
+  .ct-spark{color:#4fa3e0;font-weight:700;}
+  .ct-pulse{color:var(--gold,#f5c518);font-weight:700;}
+  .ct-surge{color:#9f7aea;font-weight:700;}
+
+  @media(max-width:900px){.passes-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:580px){.passes-grid{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
+
 <nav id="navbar">
   <div class="nav-brand-left" onclick="location.href='../index.html'">
-    <img src="../assets/eeesa_logo.jpg" alt="EEESA"/>
+    <img src="../assets/eeesa_logo.png" alt="EEESA"/>
     <div class="nav-brand-left-text"><span class="t1">EEESA</span><span class="t2">EEE · SVUCE</span></div>
   </div>
   <div class="nav-center-group">
@@ -36,159 +119,148 @@
 <div class="mobile-overlay" id="mobile-overlay"></div>
 <div class="mobile-nav" id="mobile-nav">
   <button class="mobile-nav-close" id="mobile-close">✕</button>
-  <a href="../index.html" class="nav-link">Home</a><a href="events.html" class="nav-link">Events</a>
-  <a href="workshops.html" class="nav-link">Workshops</a><a href="gallery.html" class="nav-link">Glimpses</a>
-  <a href="about.html" class="nav-link">About</a><a href="contact.html" class="nav-link">Contact</a>
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="events.html" class="nav-link">Events</a>
+  <a href="workshops.html" class="nav-link">Workshops</a>
+  <a href="gallery.html" class="nav-link">Glimpses</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="contact.html" class="nav-link">Contact</a>
 </div>
 
-<div class="page-hero">
-  <div class="page-hero-tag">// JOIN THE FEST</div>
-  <h1 class="page-hero-title">⚡ <span>Register</span> Now</h1>
-  <p class="page-hero-desc">Limited Spots · Prizes worth ₹30,000+ · April 4 &amp; 5, 2026 · EEE Dept, SVUCE</p>
+<div class="page-hero" style="padding-bottom:2.5rem;">
+  <div class="page-hero-tag">// CHOOSE YOUR PASS</div>
+  <h1 class="page-hero-title">⚡ <span>Register</span> for E-Blaze 2K26</h1>
+  <p class="page-hero-desc">Select the pass that's right for you · April 4 &amp; 5, 2026 · EEE Dept, SVUCE, Tirupati</p>
 </div>
 
-<!-- Pricing summary strip -->
-<div style="display:flex;justify-content:center;gap:clamp(1rem,3vw,3rem);padding:1.2rem 1.5rem;background:rgba(245,197,24,0.04);border-bottom:1px solid var(--border);flex-wrap:wrap;">
-  <div style="text-align:center;">
-    <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:900;color:var(--gold)">₹99</div>
-    <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:1px;">ALL EVENTS ACCESS</div>
+<div class="passes-section">
+
+  <!-- Free for everyone perks -->
+  <div class="perks-row">
+    <div class="perk">🍽️ Refreshments &amp; Food — FREE for all</div>
+    <div class="perk">🏠 Accommodation — FREE for all</div>
+    
+    <div class="perk">🎓 April 4 &amp; 5, 2026 · SVUCE, Tirupati</div>
   </div>
-  <div style="width:1px;background:var(--border);"></div>
-  <div style="text-align:center;">
-    <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:900;color:var(--gold)">+₹100</div>
-    <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:1px;">FOOD &amp; ACCOMODATION</div>
+
+  <!-- 3 Pass Cards -->
+  <div class="passes-grid">
+
+    <!-- SPARK -->
+    <div class="pass-card pass-spark" onclick="location.href='pass-details.html?pass=spark'">
+      <div class="pass-header">
+        <div class="pass-icon">⚡</div>
+        <div class="pass-name">The Spark</div>
+        <div class="pass-price-row">
+          <span class="pass-price">₹349</span>
+          <span class="pass-original">₹400</span>
+        </div>
+        <div class="pass-tagline">Your entry into the E-Blaze universe</div>
+      </div>
+      <div class="pass-features">
+        <div class="pass-feature"><span class="pf-icon">🎟️</span><span>Full festival entry — explore everything at E-Blaze</span></div>
+        <div class="pass-feature"><span class="pf-icon">🏆</span><span>Participate in <strong>4 selected events</strong> of your choice</span></div>
+        <div class="pass-feature"><span class="pf-icon">🍽️</span><span>Refreshments &amp; food included — FREE</span></div>
+        <div class="pass-feature"><span class="pf-icon">🏠</span><span>Accommodation — FREE for all</span></div>
+        <div class="pass-feature dim"><span class="pf-icon">—</span><span>No workshop · No goodies</span></div>
+      </div>
+      <div class="pass-cta">
+        <a href="pass-details.html?pass=spark" class="pass-btn btn-spark">Choose Spark →</a>
+      </div>
+    </div>
+
+    <!-- PULSE (Popular) -->
+    <div class="pass-card pass-pulse" onclick="location.href='pass-details.html?pass=pulse'">
+      <div class="popular-badge">POPULAR</div>
+      <div class="pass-header">
+        <div class="pass-icon">💥</div>
+        <div class="pass-name">The Pulse</div>
+        <div class="pass-price-row">
+          <span class="pass-price">₹399</span>
+          <span class="pass-original">₹500</span>
+        </div>
+        <div class="pass-tagline">Everything in Spark, amplified</div>
+      </div>
+      <div class="pass-features">
+        <div class="pass-feature"><span class="pf-icon">✅</span><span>Everything in The Spark pass</span></div>
+        <div class="pass-feature"><span class="pf-icon">🏆</span><span>Participate in <strong>3 selected events</strong></span></div>
+        <div class="pass-feature"><span class="pf-icon">🛠️</span><span>Join <strong>1 selected workshop</strong> (SVU certificate included)</span></div>
+        <div class="pass-feature"><span class="pf-icon">🎁</span><span>Exclusive <strong>E-Blaze goodies</strong></span></div>
+        <div class="pass-feature"><span class="pf-icon">🍽️</span><span>Refreshments &amp; food included — FREE</span></div>
+        <div class="pass-feature"><span class="pf-icon">🏠</span><span>Accommodation — FREE for all</span></div>
+      </div>
+      <div class="pass-cta">
+        <a href="pass-details.html?pass=pulse" class="pass-btn btn-pulse">Choose Pulse →</a>
+      </div>
+    </div>
+
+    <!-- SURGE -->
+    <div class="pass-card pass-surge" onclick="location.href='pass-details.html?pass=surge'">
+      <div class="pass-header">
+        <div class="pass-icon">🚀</div>
+        <div class="pass-name">The Surge</div>
+        <div class="pass-price-row">
+          <span class="pass-price">₹499</span>
+          <span class="pass-original">₹650</span>
+        </div>
+        <div class="pass-tagline">The ultimate E-Blaze experience</div>
+      </div>
+      <div class="pass-features">
+        <div class="pass-feature"><span class="pf-icon">✅</span><span>Everything in The Pulse pass</span></div>
+        <div class="pass-feature"><span class="pf-icon">🏆</span><span>Participate in <strong>5 selected events</strong></span></div>
+        <div class="pass-feature"><span class="pf-icon">🛠️</span><span>Join <strong>2 selected workshops</strong> (SVU certificates)</span></div>
+        <div class="pass-feature"><span class="pf-icon">🎁</span><span>Exclusive E-Blaze <strong>goodies</strong></span></div>
+        <div class="pass-feature"><span class="pf-icon">🍽️</span><span>Refreshments &amp; food included — FREE</span></div>
+        <div class="pass-feature"><span class="pf-icon">🏠</span><span>Accommodation — FREE for all</span></div>
+        <div class="pass-feature"><span class="pf-icon">⭐</span><span><strong>Best value</strong> — save ₹51 vs original price</span></div>
+      </div>
+      <div class="pass-cta">
+        <a href="pass-details.html?pass=surge" class="pass-btn btn-surge">Choose Surge →</a>
+      </div>
+    </div>
+
+  </div><!-- end passes-grid -->
+
+  <!-- Compare table -->
+  <div class="compare-section">
+    <div class="compare-title">Quick <span>Comparison</span></div>
+    <div style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th style="color:#4fa3e0">⚡ Spark</th>
+            <th style="color:var(--gold)">💥 Pulse</th>
+            <th style="color:#9f7aea">🚀 Surge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Price</td><td class="ct-spark">₹349 <span style="font-size:0.7rem;color:#8a7d60;text-decoration:line-through">₹400</span></td><td class="ct-pulse">₹399 <span style="font-size:0.7rem;color:#8a7d60;text-decoration:line-through">₹500</span></td><td class="ct-surge">₹499 <span style="font-size:0.7rem;color:#8a7d60;text-decoration:line-through">₹650</span></td></tr>
+          <tr><td>Festival Entry</td><td class="ct-yes">✔</td><td class="ct-yes">✔</td><td class="ct-yes">✔</td></tr>
+          <tr><td>Events to Participate</td><td class="ct-spark">4 Events</td><td class="ct-pulse">3 Events</td><td class="ct-surge">5 Events</td></tr>
+          <tr><td>Workshops</td><td class="ct-no">✗</td><td class="ct-pulse">1 Workshop</td><td class="ct-surge">2 Workshops</td></tr>
+          <tr><td>SVU Certificate</td><td class="ct-no">✗</td><td class="ct-yes">✔</td><td class="ct-yes">✔</td></tr>
+          <tr><td>Goodies</td><td class="ct-no">✗</td><td class="ct-yes">✔</td><td class="ct-yes">✔</td></tr>
+          
+          <tr><td>Food &amp; Refreshments</td><td class="ct-yes">✔ FREE</td><td class="ct-yes">✔ FREE</td><td class="ct-yes">✔ FREE</td></tr>
+          <tr><td>Accommodation</td><td class="ct-yes">✔ FREE</td><td class="ct-yes">✔ FREE</td><td class="ct-yes">✔ FREE</td></tr>
+          
+          <tr><td>Show Your Talent</td><td class="ct-yes">✔ FREE</td><td class="ct-yes">✔ FREE</td><td class="ct-yes">✔ FREE</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:0.6rem;color:#8a7d60;margin-top:0.7rem;letter-spacing:1px;">
+      
+    </div>
   </div>
-  <div style="width:1px;background:var(--border);"></div>
-  <div style="text-align:center;">
-    <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:900;color:var(--gold)">+₹150<span style="font-size:0.8rem">/ws</span></div>
-    <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-dim);letter-spacing:1px;">PER WORKSHOP (MAX 2)</div>
-  </div>
-</div>
 
-<div class="page-content">
-<div class="register-page-wrap">
-  <h2>// PARTICIPANT REGISTRATION — E-BLAZE 2K26</h2>
-
-  <div style="display:flex;flex-direction:column;gap:1.2rem;" id="reg-form">
-
-    <!-- 01 Personal Details -->
-    <div class="form-section-label">01 · PERSONAL DETAILS</div>
-    <div class="form-row">
-      <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" placeholder="Your full name" id="reg-name"/></div>
-      <div class="form-group"><label class="form-label">Roll Number *</label><input type="text" class="form-input" placeholder="College roll number" id="reg-roll"/></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label class="form-label">Email Address *</label><input type="email" class="form-input" placeholder="valid@email.com" id="reg-email"/></div>
-      <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" class="form-input" placeholder="10-digit mobile" id="reg-phone" maxlength="10"/></div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label class="form-label">College Name *</label><input type="text" class="form-input" placeholder="Your college / university" id="reg-college"/></div>
-      <div class="form-group"><label class="form-label">Department *</label>
-        <select class="form-select" id="reg-dept">
-          <option value="">Select Department</option>
-          <option>EEE</option><option>ECE</option><option>CSE</option>
-          <option>Mechanical</option><option>Civil</option><option>Other</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="form-group"><label class="form-label">Year of Study *</label>
-        <select class="form-select" id="reg-year">
-          <option value="">Select Year</option>
-          <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
-        </select>
-      </div>
-      <div class="form-group"><label class="form-label">Gender</label>
-        <select class="form-select" id="reg-gender">
-          <option value="">Prefer not to say</option>
-          <option>Male</option><option>Female</option><option>Other</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-group"><label class="form-label">How did you hear about E-Blaze? *</label>
-      <select class="form-select" id="reg-source">
-        <option value="">Select an option</option>
-        <option value="site">Online — through this website</option>
-        <option value="instagram">Through Instagram (@e_blaze_2k26_)</option>
-        <option value="campaigns">Through our campus / outreach campaigns</option>
-        <option value="college">Through your college</option>
-        <option value="friends">Through friends or seniors</option>
-      </select>
-    </div>
-
-    <!-- 02 Accommodation -->
-    <div class="form-section-label" style="margin-top:0.3rem">02 · ACCOMMODATION &amp; FOOD</div>
-    <div class="form-group">
-      <label class="form-label">Do you require accommodation + food? (+₹100)</label>
-      <div class="workshop-radio-group">
-        <label class="radio-label"><input type="radio" name="accommodation" id="accom-no" value="no" checked onchange="calcFee()"/> No — I don't need accommodation (events access only: ₹99)</label>
-        <label class="radio-label"><input type="radio" name="accommodation" id="accom-yes" value="yes" onchange="calcFee()"/> Yes — Include food &amp; accommodation for both days (+₹100)</label>
-      </div>
-    </div>
-
-    <!-- 03 Events -->
-    <div class="form-section-label" style="margin-top:0.3rem">03 · SELECT EVENTS <span style="font-size:0.58rem;color:var(--text-dim);">(all included in ₹99)</span></div>
-    <div class="form-group">
-      <div class="events-checkbox-grid">
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Tech Hunt"/> Tech Hunt</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Circuit Mania"/> Circuit Mania</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Fly Wheels"/> Fly Wheels</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Code Craft Fusion"/> Code Craft Fusion</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Ideathon"/> Ideathon</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Poster Presentation"/> Poster Presentation</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Know Your Branch"/> Know Your Branch</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Show Your Talent"/> Show Your Talent</label>
-        <label class="checkbox-label"><input type="checkbox" name="event" value="Fun Events"/> Fun Events 🎉 (Surprise!)</label>
-        <label class="checkbox-label" style="opacity:0.45;cursor:default;"><input type="checkbox" disabled/> More Events (TBA)</label>
-      </div>
-    </div>
-
-    <!-- 04 Workshops -->
-    <div class="form-section-label" style="margin-top:0.3rem">04 · SELECT WORKSHOP(S) <span style="font-size:0.58rem;color:var(--text-dim);">(min 1, max 2 · ₹150 each)</span></div>
-    <div id="ws-warning" style="display:none;font-family:var(--font-mono);font-size:0.68rem;color:#ff6b6b;padding:0.5rem 0.8rem;border:1px solid rgba(255,80,80,0.3);background:rgba(255,80,80,0.05);">⚠️ Maximum 2 workshops allowed</div>
-    <div class="form-group">
-      <div class="workshop-radio-group" style="flex-direction:column;">
-        <label class="checkbox-label" style="font-family:var(--font-body);font-size:0.9rem;">
-          <input type="checkbox" name="workshop" value="pcb" onchange="wsCap(this);calcFee()"/> PCB Design — 6+ hrs · SVU Certificate · <strong style="color:var(--gold)">+₹150</strong>
-        </label>
-        <label class="checkbox-label" style="font-family:var(--font-body);font-size:0.9rem;">
-          <input type="checkbox" name="workshop" value="inverter" onchange="wsCap(this);calcFee()"/> Inverter Design — 6+ hrs · SVU Certificate · <strong style="color:var(--gold)">+₹150</strong>
-        </label>
-        <label class="checkbox-label" style="font-family:var(--font-body);font-size:0.9rem;">
-          <input type="checkbox" name="workshop" value="iot" onchange="wsCap(this);calcFee()"/> IoT Bootcamp — 6+ hrs · SVU Certificate · <strong style="color:var(--gold)">+₹150</strong>
-        </label>
-      </div>
-    </div>
-
-    <!-- Fee display -->
-    <div class="fee-display">
-      <div>
-        <div class="fee-label">TOTAL REGISTRATION FEE</div>
-        <div class="fee-note" id="fee-note">Includes: Events access</div>
-      </div>
-      <div class="fee-amount" id="fee-amount">₹99</div>
-    </div>
-
-    <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-dim);line-height:1.85;padding:0.75rem 1rem;background:rgba(245,197,24,0.025);border:1px solid var(--border);">
-      ℹ️ &nbsp;After submitting, you'll be redirected to the payment page. Your registration is confirmed only after payment is completed.
-    </div>
-
-    <!-- Error box -->
-    <div id="form-errors" style="display:none;background:rgba(255,80,80,0.07);border:1px solid rgba(255,80,80,0.35);padding:0.9rem 1.1rem;font-family:var(--font-mono);font-size:0.72rem;color:#ff6b6b;line-height:2;"></div>
-
-    <button class="form-submit" id="submit-btn" style="font-size:0.95rem;padding:0.9rem 2.5rem;align-self:flex-start;" onclick="handleRegister()">
-      ⚡ PROCEED TO PAYMENT →
-    </button>
-
-  </div>
-</div>
-</div><!-- page-content -->
+</div><!-- passes-section -->
 
 <footer id="footer">
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logos-row">
-        <img src="../assets/eeesa_logo.jpg" alt="EEESA" class="footer-logo-img"/>
+        <img src="../assets/eeesa_logo.png" alt="EEESA" class="footer-logo-img"/>
         <img src="../assets/eblaze_logo.jpeg" alt="E-Blaze" class="footer-logo-img"/>
         <img src="../assets/svu_logo.webp" alt="SVU" class="footer-logo-img svu"/>
       </div>
@@ -199,30 +271,22 @@
       <div class="footer-col">
         <div class="footer-col-title">Quick Links</div>
         <a href="../index.html">Home</a><a href="events.html">Events</a>
-        <a href="workshops.html">Workshops</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+        <a href="workshops.html">Workshops</a><a href="gallery.html">Glimpses</a>
+        <a href="about.html">About</a><a href="contact.html">Contact</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Connect</div>
         <a href="https://www.instagram.com/e_blaze_2k26_" target="_blank" class="social-link">📸 @e_blaze_2k26_</a>
-        <a href="mailto:eblaze.eee.svuce@gmail.com" class="social-link">✉️ eblaze.eee.svuce@gmail.com</a>
+        <a href="mailto:eblaze.eee.svuce@gmail.com" class="social-link">✉️ &nbsp;eblaze.eee.svuce@gmail.com</a>
         <a href="https://www.svuce-eee.in/" target="_blank" class="social-link">⚡ SVUCE EEE Dept</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 E-Blaze | EEESA, SVUCE · All Rights Reserved</span>
-    <span>Designed with ⚡ by EEESA Tech Team</span>
+    <span>© 2026 E-Blaze | EEESA, SVUCE · All Rights Resrved</span>
+  <span>Designed with ⚡ by EEESA Tech Team</span>
   </div>
 </footer>
-
 <script src="../js/main.js"></script>
-<script>
-function wsCap(el){
-  const checked=[...document.querySelectorAll('input[name="workshop"]:checked')];
-  const w=document.getElementById('ws-warning');
-  if(checked.length>2){el.checked=false;if(w)w.style.display='block';}
-  else{if(w)w.style.display='none';}
-}
-</script>
 </body>
 </html>

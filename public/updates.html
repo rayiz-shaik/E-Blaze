@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Updates & Notices | E-Blaze 2K26</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#f5c518;--gold2:#ffe066;--dark:#050505;--dark2:#0a0a0a;
+  --card:#0e0e0e;--border:rgba(245,197,24,0.18);
+  --text:#e8dfc8;--dim:#8a7d60;
+  --green:#22a355;--red:#e53e3e;--blue:#4fa3e0;--orange:#f08030;
+  --fd:'Cinzel',serif;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;
+}
+body{background:var(--dark);color:var(--text);font-family:var(--fb);min-height:100vh;}
+
+/* Nav */
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:60px;background:rgba(5,5,5,0.98);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;gap:0.7rem;}
+.nav-brand{font-family:var(--fd);font-size:0.9rem;font-weight:900;color:var(--gold);letter-spacing:2px;cursor:pointer;white-space:nowrap;}
+.nav-back{font-family:var(--fm);font-size:0.62rem;color:var(--dim);letter-spacing:1.5px;background:none;border:1px solid var(--border);padding:4px 12px;cursor:pointer;white-space:nowrap;}
+.nav-back:hover{color:var(--gold);border-color:var(--gold);}
+.nav-admin-btn{font-family:var(--fm);font-size:0.6rem;color:var(--gold);background:transparent;border:1px solid rgba(245,197,24,0.3);padding:4px 10px;cursor:pointer;letter-spacing:1px;white-space:nowrap;}
+.nav-admin-btn:hover{background:rgba(245,197,24,0.07);}
+
+/* Page hero */
+.page-hero{padding:3rem 1.5rem 2rem;text-align:center;border-bottom:1px solid var(--border);}
+.hero-tag{font-family:var(--fm);font-size:0.62rem;color:var(--gold);letter-spacing:3px;margin-bottom:0.6rem;}
+.hero-title{font-family:var(--fd);font-size:clamp(1.4rem,4vw,2.2rem);font-weight:900;color:#fff;letter-spacing:2px;}
+.hero-title span{color:var(--gold);}
+.hero-sub{font-family:var(--fb);font-size:0.9rem;color:var(--dim);margin-top:0.5rem;}
+
+/* Main layout */
+.main{max-width:800px;margin:0 auto;padding:2rem 1.5rem;}
+
+/* Category filter */
+.cat-filter{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.cat-btn{font-family:var(--fm);font-size:0.6rem;letter-spacing:1.5px;padding:0.32rem 0.85rem;cursor:pointer;background:transparent;border:1px solid var(--border);color:var(--dim);transition:all 0.2s;}
+.cat-btn:hover{border-color:rgba(245,197,24,0.4);color:var(--text);}
+.cat-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+
+/* Update card */
+.update-card{background:var(--card);border:1px solid var(--border);margin-bottom:0.9rem;position:relative;overflow:hidden;transition:border-color 0.2s;}
+.update-card:hover{border-color:rgba(245,197,24,0.3);}
+.update-card.pinned{border-color:rgba(245,197,24,0.4);}
+.update-card.pinned::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);}
+.uc-top{padding:0.9rem 1.1rem 0.6rem 1.3rem;display:flex;align-items:flex-start;gap:0.8rem;}
+.uc-cat-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+.uc-main{flex:1;}
+.uc-title{font-family:var(--fd);font-size:0.9rem;font-weight:700;color:#fff;letter-spacing:0.5px;line-height:1.4;}
+.uc-meta{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin-top:0.3rem;}
+.uc-cat{font-family:var(--fm);font-size:0.58rem;padding:2px 7px;border:1px solid;letter-spacing:1px;}
+.cat-General{color:var(--dim);border-color:rgba(138,125,96,0.3);}
+.cat-Event{color:var(--blue);border-color:rgba(79,163,224,0.3);}
+.cat-Workshop{color:var(--orange);border-color:rgba(240,128,48,0.3);}
+.cat-Schedule{color:var(--green);border-color:rgba(34,163,85,0.3);}
+.cat-Result{color:var(--gold);border-color:rgba(245,197,24,0.35);}
+.uc-time{font-family:var(--fm);font-size:0.58rem;color:var(--dim);letter-spacing:0.5px;}
+.uc-author{font-family:var(--fm);font-size:0.58rem;color:var(--dim);letter-spacing:0.5px;}
+.pin-badge{font-family:var(--fm);font-size:0.55rem;color:var(--gold);border:1px solid rgba(245,197,24,0.35);padding:1px 6px;letter-spacing:1px;}
+.uc-body{padding:0 1.3rem 1rem;font-family:var(--fb);font-size:0.92rem;color:var(--dim);line-height:1.75;white-space:pre-wrap;}
+.uc-actions{padding:0 1.3rem 0.7rem;display:none;gap:0.4rem;}
+.uc-actions.show{display:flex;}
+.btn-xs{font-family:var(--fm);font-size:0.58rem;letter-spacing:1px;padding:2px 9px;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-xs-gold{color:#000;background:var(--gold);}  .btn-xs-gold:hover{background:var(--gold2);}
+.btn-xs-red{color:#fff;background:var(--red);}    .btn-xs-red:hover{background:#c53030;}
+.btn-xs-out{color:var(--dim);background:transparent;border:1px solid var(--border);}
+
+/* Loading / empty */
+.loading-msg{text-align:center;padding:3rem 1rem;font-family:var(--fm);font-size:0.72rem;color:var(--dim);letter-spacing:2px;}
+.no-updates{text-align:center;padding:3rem 1rem;background:var(--card);border:1px solid var(--border);}
+.no-updates-icon{font-size:2.5rem;margin-bottom:0.7rem;}
+.no-updates-text{font-family:var(--fm);font-size:0.72rem;color:var(--dim);letter-spacing:1px;line-height:1.8;}
+
+/* Post Update panel (admin/coordinator) */
+#post-panel{display:none;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);margin-bottom:1.5rem;}
+.post-hdr{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;border-bottom:1px solid var(--border);}
+.post-title{font-family:var(--fd);font-size:0.82rem;font-weight:700;color:var(--gold);letter-spacing:2px;}
+.post-body{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:0.6rem;}
+.pfl{font-family:var(--fm);font-size:0.58rem;color:var(--dim);letter-spacing:1.5px;display:block;margin-bottom:0.2rem;}
+.pfi{width:100%;background:#0a0a0a;border:1px solid var(--border);color:var(--text);font-family:var(--fb);font-size:0.9rem;padding:0.42rem 0.7rem;outline:none;}
+.pfi:focus{border-color:var(--gold);}
+select.pfi{cursor:pointer;}
+.pfi-ta{resize:none;height:90px;}
+.post-row{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;}
+.pin-check{display:flex;align-items:center;gap:0.4rem;font-family:var(--fm);font-size:0.62rem;color:var(--dim);letter-spacing:1px;cursor:pointer;}
+.post-actions{display:flex;gap:0.5rem;align-items:center;margin-top:0.2rem;}
+.post-msg{display:none;font-family:var(--fm);font-size:0.65rem;padding:0.35rem 0.6rem;border:1px solid;letter-spacing:1px;}
+.pmsg-ok{color:var(--green);border-color:rgba(34,163,85,0.3);background:rgba(34,163,85,0.06);}
+.pmsg-err{color:var(--red);border-color:rgba(229,62,62,0.3);background:rgba(229,62,62,0.06);}
+.btn-sm{font-family:var(--fm);font-size:0.62rem;letter-spacing:1.5px;padding:0.35rem 0.9rem;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-gold{color:#000;background:var(--gold);} .btn-gold:hover{background:var(--gold2);}
+.btn-outline{color:var(--gold);background:transparent;border:1px solid var(--border);} .btn-outline:hover{border-color:var(--gold);}
+
+/* Admin login panel */
+#admin-login{display:none;background:var(--card);border:1px solid var(--border);padding:1rem 1.2rem;margin-bottom:1.2rem;}
+.al-row{display:flex;gap:0.5rem;align-items:center;}
+.al-inp{flex:1;background:#0a0a0a;border:1px solid var(--border);color:var(--text);font-family:var(--fm);font-size:0.82rem;padding:0.38rem 0.8rem;outline:none;}
+.al-inp:focus{border-color:var(--gold);}
+
+@media(max-width:500px){.post-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="nav-brand" onclick="location.href='../index.html'">⚡ E-BLAZE 2K26</div>
+  <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+    <button class="nav-admin-btn" onclick="toggleAdminLogin()" id="admin-toggle-btn">🔑 Post Update</button>
+    <button class="nav-back" onclick="location.href='../index.html'">← Back</button>
+  </div>
+</div>
+
+<div class="page-hero">
+  <div class="hero-tag">// LIVE UPDATES</div>
+  <h1 class="hero-title">⚡ Updates &amp; <span>Notices</span></h1>
+  <p class="hero-sub">Live announcements · Schedule · Results · Reminders</p>
+</div>
+
+<div class="main">
+
+  <!-- Admin login (hidden by default) -->
+  <div id="admin-login">
+    <div style="font-family:var(--fm);font-size:0.6rem;color:var(--dim);letter-spacing:2px;margin-bottom:0.6rem;">ORGANIZER / COORDINATOR LOGIN</div>
+    <div class="al-row">
+      <input type="password" class="al-inp" id="admin-secret-inp" placeholder="Enter your secret key"/>
+      <button class="btn-sm btn-gold" onclick="doAdminLogin()">Verify</button>
+      <button class="btn-sm btn-outline" onclick="toggleAdminLogin()">Cancel</button>
+    </div>
+    <div id="admin-login-err" style="display:none;font-family:var(--fm);font-size:0.62rem;color:var(--red);margin-top:0.4rem;letter-spacing:1px;"></div>
+  </div>
+
+  <!-- Post update panel (shown after admin login) -->
+  <div id="post-panel">
+    <div class="post-hdr">
+      <div class="post-title">✏️ POST AN UPDATE</div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <div style="font-family:var(--fm);font-size:0.6rem;color:var(--dim);letter-spacing:1px;" id="poster-role-badge"></div>
+        <button class="btn-sm btn-outline" onclick="signOutAdmin()">Sign Out</button>
+      </div>
+    </div>
+    <div class="post-body">
+      <div class="post-row">
+        <div>
+          <label class="pfl">CATEGORY</label>
+          <select class="pfi" id="upd-category">
+            <option value="General">General</option>
+            <option value="Schedule">Schedule</option>
+            <option value="Event">Event</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Result">Result</option>
+          </select>
+        </div>
+        <div>
+          <label class="pfl">POSTED BY (your name)</label>
+          <input type="text" class="pfi" id="upd-author" placeholder="e.g. Event Coordinator"/>
+        </div>
+      </div>
+      <div>
+        <label class="pfl">TITLE</label>
+        <input type="text" class="pfi" id="upd-title" placeholder="Short, clear title for this update"/>
+      </div>
+      <div>
+        <label class="pfl">MESSAGE / DETAILS</label>
+        <textarea class="pfi pfi-ta" id="upd-body" placeholder="Full details, schedule, instructions, or results..."></textarea>
+      </div>
+      <div class="post-actions">
+        <label class="pin-check"><input type="checkbox" id="upd-pinned" style="accent-color:var(--gold)"/> Pin this update (shows at top)</label>
+      </div>
+      <div class="post-actions">
+        <button class="btn-sm btn-gold" onclick="postUpdate()">📢 Post Update</button>
+        <button class="btn-sm btn-outline" onclick="clearPostForm()">Clear</button>
+        <div class="post-msg" id="post-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category filters -->
+  <div class="cat-filter" id="cat-filter">
+    <button class="cat-btn active" data-cat="all" onclick="filterCat(this,'all')">All</button>
+    <button class="cat-btn" data-cat="General"  onclick="filterCat(this,'General')">General</button>
+    <button class="cat-btn" data-cat="Schedule" onclick="filterCat(this,'Schedule')">Schedule</button>
+    <button class="cat-btn" data-cat="Event"    onclick="filterCat(this,'Event')">Events</button>
+    <button class="cat-btn" data-cat="Workshop" onclick="filterCat(this,'Workshop')">Workshops</button>
+    <button class="cat-btn" data-cat="Result"   onclick="filterCat(this,'Result')">Results</button>
+  </div>
+
+  <!-- Updates list -->
+  <div id="updates-list"><div class="loading-msg">⏳ Loading updates...</div></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var API     = window.location.origin;
+var SECRET  = '';
+var ROLE    = '';
+var ALL_UPD = [];
+var ACTIVE_CAT = 'all';
+var EDIT_ID    = null;  // id being edited
+
+// ── Load updates (public) ─────────────────────────────────
+function loadUpdates(){
+  fetch(API+'/api/portal/updates')
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){ ALL_UPD=d.updates; renderUpdates(); }
+  })
+  .catch(()=>{ document.getElementById('updates-list').innerHTML='<div class="loading-msg">Failed to load. Refresh the page.</div>'; });
+}
+
+function renderUpdates(cat){
+  cat = cat||ACTIVE_CAT;
+  var list = document.getElementById('updates-list');
+  var filtered = cat==='all' ? ALL_UPD : ALL_UPD.filter(u=>u.category===cat);
+
+  if(filtered.length===0){
+    list.innerHTML='<div class="no-updates"><div class="no-updates-icon">📭</div><div class="no-updates-text">No updates yet in this category.<br/>Check back soon!</div></div>';
+    return;
+  }
+
+  var catIcons={General:'📢',Schedule:'🗓️',Event:'⚡',Workshop:'🛠️',Result:'🏆'};
+  var isAdmin = !!SECRET;
+
+  list.innerHTML = filtered.map(function(u){
+    var icon = catIcons[u.category]||'📢';
+    var actClass = isAdmin?'show':'';
+    var editedNote = u.editedAt ? `<span class="uc-time">(edited)</span>` : '';
+    return `<div class="update-card${u.pinned?' pinned':''}" id="ucard-${esc(u.id)}">
+      <div class="uc-top">
+        <div class="uc-cat-icon">${icon}</div>
+        <div class="uc-main">
+          <div class="uc-title">${esc(u.title)}</div>
+          <div class="uc-meta">
+            <span class="uc-cat cat-${esc(u.category)}">${esc(u.category)}</span>
+            ${u.pinned?'<span class="pin-badge">📌 Pinned</span>':''}
+            <span class="uc-time">${esc(u.createdAt)}</span>
+            ${editedNote}
+            <span class="uc-author">— ${esc(u.postedBy||'Team')}</span>
+          </div>
+        </div>
+      </div>
+      <div class="uc-body">${esc(u.body)}</div>
+      <div class="uc-actions ${actClass}">
+        <button class="btn-xs btn-xs-gold" onclick="startEdit('${esc(u.id)}')">✎ Edit</button>
+        <button class="btn-xs btn-xs-red"  onclick="deleteUpdate('${esc(u.id)}','${esc(u.title)}')">✕ Delete</button>
+        <button class="btn-xs btn-xs-out"  onclick="togglePin('${esc(u.id)}',${!u.pinned})">${u.pinned?'Unpin':'📌 Pin'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.filterCat = function(btn, cat){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ACTIVE_CAT=cat;
+  renderUpdates(cat);
+};
+
+// ── Admin login ────────────────────────────────────────────
+window.toggleAdminLogin = function(){
+  var p = document.getElementById('admin-login');
+  p.style.display = p.style.display==='none'||p.style.display==='' ? 'block' : 'none';
+};
+
+window.doAdminLogin = function(){
+  var s = document.getElementById('admin-secret-inp').value.trim();
+  if(!s) return;
+  fetch(API+'/api/portal/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:s})})
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){
+      SECRET=s; ROLE=d.role;
+      document.getElementById('admin-login').style.display='none';
+      document.getElementById('post-panel').style.display='block';
+      document.getElementById('poster-role-badge').textContent=ROLE.toUpperCase()+' — logged in';
+      document.getElementById('admin-toggle-btn').textContent='✏️ Post Update';
+      renderUpdates(); // re-render with admin controls visible
+    } else {
+      var err=document.getElementById('admin-login-err');
+      err.textContent='Invalid secret key.'; err.style.display='block';
+    }
+  }).catch(()=>{});
+};
+
+window.signOutAdmin = function(){
+  SECRET=''; ROLE='';
+  document.getElementById('post-panel').style.display='none';
+  document.getElementById('admin-toggle-btn').textContent='🔑 Post Update';
+  renderUpdates();
+};
+
+// ── Post update ────────────────────────────────────────────
+window.postUpdate = function(){
+  var category = document.getElementById('upd-category')?.value;
+  var title    = document.getElementById('upd-title')?.value.trim();
+  var body     = document.getElementById('upd-body')?.value.trim();
+  var author   = document.getElementById('upd-author')?.value.trim() || ROLE;
+  var pinned   = document.getElementById('upd-pinned')?.checked||false;
+  var msg      = document.getElementById('post-msg');
+
+  if(!title||!body){ msg.textContent='Title and message are required.'; msg.className='post-msg pmsg-err'; msg.style.display='block'; return; }
+
+  // Editing existing?
+  if(EDIT_ID){
+    fetch(API+'/api/portal/updates/'+EDIT_ID,{
+      method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({secret:SECRET,title,body,category,pinned}),
+    })
+    .then(r=>r.json())
+    .then(d=>{
+      if(d.success){
+        msg.textContent='✅ Updated!'; msg.className='post-msg pmsg-ok'; msg.style.display='block';
+        EDIT_ID=null;
+        document.querySelector('.post-title').textContent='✏️ POST AN UPDATE';
+        clearPostForm();
+        loadUpdates();
+        setTimeout(()=>msg.style.display='none',2000);
+      } else { msg.textContent='❌ '+(d.message||'Failed'); msg.className='post-msg pmsg-err'; msg.style.display='block'; }
+    }).catch(()=>{ msg.textContent='❌ Network error'; msg.className='post-msg pmsg-err'; msg.style.display='block'; });
+    return;
+  }
+
+  fetch(API+'/api/portal/updates',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({secret:SECRET,category,title,body,postedBy:author,pinned}),
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if(d.success){
+      msg.textContent='✅ Update posted!'; msg.className='post-msg pmsg-ok'; msg.style.display='block';
+      clearPostForm();
+      loadUpdates();
+      setTimeout(()=>msg.style.display='none',2000);
+    } else { msg.textContent='❌ '+(d.message||'Failed'); msg.className='post-msg pmsg-err'; msg.style.display='block'; }
+  }).catch(()=>{ msg.textContent='❌ Network error'; msg.className='post-msg pmsg-err'; msg.style.display='block'; });
+};
+
+// ── Edit update ────────────────────────────────────────────
+window.startEdit = function(id){
+  var u = ALL_UPD.find(x=>x.id===id);
+  if(!u) return;
+  EDIT_ID = id;
+  document.getElementById('upd-title').value    = u.title;
+  document.getElementById('upd-body').value     = u.body;
+  document.getElementById('upd-category').value = u.category;
+  document.getElementById('upd-pinned').checked = u.pinned||false;
+  document.getElementById('upd-author').value   = u.postedBy||'';
+  document.querySelector('.post-title').textContent='✏️ EDITING UPDATE';
+  document.getElementById('post-panel').scrollIntoView({behavior:'smooth'});
+};
+
+// ── Delete update ──────────────────────────────────────────
+window.deleteUpdate = function(id, title){
+  if(!confirm('Delete "'+title+'"?\nThis cannot be undone.')) return;
+  fetch(API+'/api/portal/updates/'+id,{
+    method:'DELETE',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({secret:SECRET}),
+  })
+  .then(r=>r.json())
+  .then(d=>{ if(d.success) loadUpdates(); else alert('Failed: '+(d.message||'')); })
+  .catch(()=>alert('Network error'));
+};
+
+// ── Toggle pin ─────────────────────────────────────────────
+window.togglePin = function(id, pinned){
+  fetch(API+'/api/portal/updates/'+id,{
+    method:'PUT',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({secret:SECRET, pinned}),
+  })
+  .then(r=>r.json())
+  .then(d=>{ if(d.success) loadUpdates(); })
+  .catch(()=>{});
+};
+
+window.clearPostForm = function(){
+  ['upd-title','upd-body','upd-author'].forEach(id=>{ var e=document.getElementById(id); if(e) e.value=''; });
+  var cat=document.getElementById('upd-category'); if(cat) cat.value='General';
+  var pin=document.getElementById('upd-pinned'); if(pin) pin.checked=false;
+  EDIT_ID=null;
+  document.querySelector('.post-title').textContent='✏️ POST AN UPDATE';
+};
+
+// ── Auto-refresh every 30 seconds ─────────────────────────
+loadUpdates();
+setInterval(loadUpdates, 30000);
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+})();
+</script>
+</body>
+</html>

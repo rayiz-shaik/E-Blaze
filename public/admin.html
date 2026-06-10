@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin Panel | E-Blaze 2K26</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#f5c518;--gold-light:#ffe066;--gold-dark:#b8860b;
+  --dark:#050505;--dark2:#0c0c0c;--dark3:#111;
+  --card:#0e0e0e;--border:rgba(245,197,24,0.18);
+  --text:#e8dfc8;--dim:#8a7d60;
+  --green:#22a355;--red:#e53e3e;--blue:#4fa3e0;
+  --font-d:'Cinzel',serif;--font-b:'Rajdhani',sans-serif;--font-m:'Share Tech Mono',monospace;
+}
+body{background:var(--dark);color:var(--text);font-family:var(--font-b);min-height:100vh;}
+a{color:inherit;text-decoration:none;}
+
+/* ── Login screen ── */
+#login-screen{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:1.5rem;
+  background:radial-gradient(ellipse at center,#0a0a0a,#000);
+}
+.login-card{
+  width:100%;max-width:400px;
+  background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);
+  padding:2.5rem 2rem;
+}
+.login-logo{font-family:var(--font-d);font-size:1.4rem;font-weight:900;color:var(--gold);letter-spacing:3px;text-align:center;margin-bottom:0.3rem;}
+.login-sub{font-family:var(--font-m);font-size:0.62rem;color:var(--dim);letter-spacing:2px;text-align:center;margin-bottom:2rem;}
+.login-label{font-family:var(--font-m);font-size:0.62rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:0.4rem;}
+.login-input{
+  width:100%;background:var(--dark3);border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-m);font-size:0.95rem;
+  padding:0.7rem 1rem;outline:none;transition:border-color 0.3s;margin-bottom:1rem;
+}
+.login-input:focus{border-color:var(--gold);}
+.login-btn{
+  width:100%;font-family:var(--font-d);font-size:0.85rem;font-weight:700;letter-spacing:2px;
+  color:var(--dark);background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  border:none;padding:0.8rem;cursor:pointer;transition:all 0.3s;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.login-btn:hover{background:linear-gradient(135deg,#fff,var(--gold-light));}
+.login-err{
+  font-family:var(--font-m);font-size:0.7rem;color:var(--red);
+  padding:0.5rem 0.8rem;border:1px solid rgba(229,62,62,0.3);
+  background:rgba(229,62,62,0.06);display:none;margin-bottom:0.8rem;letter-spacing:1px;
+}
+
+/* ── Dashboard layout ── */
+#dashboard{display:none;}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;height:58px;
+  background:rgba(5,5,5,0.98);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.topbar-title{font-family:var(--font-d);font-size:1rem;font-weight:900;color:var(--gold);letter-spacing:2px;}
+.topbar-right{display:flex;gap:0.7rem;align-items:center;}
+.topbar-badge{font-family:var(--font-m);font-size:0.6rem;color:var(--dim);letter-spacing:1px;border:1px solid var(--border);padding:3px 10px;}
+.btn-sm{
+  font-family:var(--font-m);font-size:0.65rem;letter-spacing:1.5px;
+  padding:0.35rem 0.85rem;cursor:pointer;border:none;transition:all 0.2s;
+}
+.btn-gold{color:var(--dark);background:var(--gold);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{color:var(--gold);background:transparent;border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--gold);background:rgba(245,197,24,0.05);}
+.btn-red{color:#fff;background:var(--red);}
+.btn-red:hover{background:#c53030;}
+
+.main-wrap{padding:1.5rem;max-width:1400px;margin:0 auto;}
+
+/* ── Stats row ── */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:1.5rem;}
+.stat-box{
+  background:var(--card);border:1px solid var(--border);
+  padding:1rem 1.2rem;display:flex;flex-direction:column;gap:0.25rem;
+  position:relative;overflow:hidden;
+}
+.stat-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.stat-box.green::before{background:var(--green);}
+.stat-box.blue::before{background:var(--blue);}
+.stat-box.red::before{background:var(--red);}
+.stat-box.purple::before{background:#9f7aea;}
+.stat-num{font-family:var(--font-d);font-size:1.8rem;font-weight:900;color:var(--gold);line-height:1;}
+.stat-box.green .stat-num{color:var(--green);}
+.stat-box.blue  .stat-num{color:var(--blue);}
+.stat-box.red   .stat-num{color:var(--red);}
+.stat-box.purple .stat-num{color:#9f7aea;}
+.stat-label{font-family:var(--font-m);font-size:0.6rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;}
+
+/* ── Toolbar ── */
+.toolbar{
+  display:flex;gap:0.7rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap;
+}
+.search-box{
+  font-family:var(--font-b);font-size:0.9rem;color:var(--text);
+  background:var(--dark3);border:1px solid var(--border);
+  padding:0.45rem 0.9rem;outline:none;transition:border-color 0.3s;
+  flex:1;min-width:200px;
+}
+.search-box:focus{border-color:var(--gold);}
+.filter-select{
+  font-family:var(--font-m);font-size:0.7rem;color:var(--text);
+  background:var(--dark3);border:1px solid var(--border);
+  padding:0.45rem 0.7rem;outline:none;cursor:pointer;
+}
+.filter-select:focus{border-color:var(--gold);}
+.refresh-hint{font-family:var(--font-m);font-size:0.6rem;color:var(--dim);letter-spacing:1px;margin-left:auto;}
+
+/* ── Table ── */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:0.84rem;}
+thead tr{background:var(--dark3);border-bottom:2px solid var(--border);}
+th{
+  font-family:var(--font-m);font-size:0.6rem;color:var(--dim);
+  letter-spacing:2px;text-transform:uppercase;padding:0.7rem 0.9rem;
+  text-align:left;white-space:nowrap;cursor:pointer;user-select:none;
+}
+th:hover{color:var(--gold);}
+th .sort-arrow{margin-left:4px;opacity:0.4;}
+th.sorted .sort-arrow{opacity:1;color:var(--gold);}
+tbody tr{border-bottom:1px solid rgba(245,197,24,0.06);transition:background 0.15s;}
+tbody tr:hover{background:rgba(245,197,24,0.03);}
+td{padding:0.65rem 0.9rem;vertical-align:middle;white-space:nowrap;}
+td.wrap{white-space:normal;max-width:200px;font-size:0.8rem;}
+
+.badge{
+  display:inline-block;font-family:var(--font-m);font-size:0.6rem;
+  padding:2px 8px;letter-spacing:1px;
+}
+.badge-paid{color:#000;background:var(--green);}
+.badge-pending{color:#000;background:#f6ad55;}
+.reg-id{font-family:var(--font-m);font-size:0.78rem;color:var(--gold);font-weight:700;}
+.no-data{text-align:center;padding:3rem;font-family:var(--font-m);font-size:0.8rem;color:var(--dim);letter-spacing:2px;}
+
+/* ── Pagination ── */
+.pagination{display:flex;align-items:center;gap:0.5rem;padding:0.8rem 1rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+.page-btn{
+  font-family:var(--font-m);font-size:0.65rem;color:var(--dim);
+  background:transparent;border:1px solid var(--border);padding:4px 10px;
+  cursor:pointer;transition:all 0.2s;
+}
+.page-btn:hover,.page-btn.active{color:var(--gold);border-color:var(--gold);}
+.page-info{font-family:var(--font-m);font-size:0.62rem;color:var(--dim);letter-spacing:1px;margin-left:auto;}
+
+/* ── Detail modal ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999;
+  display:none;align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);
+  max-width:580px;width:100%;max-height:85vh;overflow-y:auto;
+}
+.modal-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 1.3rem;border-bottom:1px solid var(--border);
+}
+.modal-title{font-family:var(--font-d);font-size:0.9rem;font-weight:700;color:var(--gold);letter-spacing:2px;}
+.modal-close{font-family:var(--font-m);font-size:1rem;color:var(--dim);background:none;border:1px solid var(--border);width:30px;height:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{color:var(--red);border-color:rgba(229,62,62,0.4);}
+.modal-body{padding:1.2rem 1.3rem;}
+.detail-row{display:flex;padding:0.55rem 0;border-bottom:1px solid rgba(245,197,24,0.06);}
+.detail-row:last-child{border-bottom:none;}
+.detail-key{font-family:var(--font-m);font-size:0.62rem;color:var(--dim);letter-spacing:1px;width:140px;flex-shrink:0;padding-top:2px;}
+.detail-val{font-family:var(--font-b);font-size:0.9rem;color:#fff;font-weight:600;flex:1;word-break:break-word;}
+
+/* ── Responsive ── */
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr);}.topbar-badge{display:none;}}
+
+/* ── Admin Panels (Spot Reg, Bulk Email) ── */
+.admin-panel{display:none;background:var(--card);border:1px solid var(--border);margin-bottom:1.2rem;}
+.admin-panel.open{display:block;}
+.ap-header{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.3rem;border-bottom:1px solid var(--border);cursor:pointer;}
+.ap-title{font-family:var(--font-d);font-size:0.82rem;font-weight:700;letter-spacing:2px;}
+.ap-title.green{color:#22a355;} .ap-title.blue{color:#4fa3e0;}
+.ap-close{font-family:var(--font-m);font-size:0.65rem;color:var(--dim);background:none;border:none;cursor:pointer;letter-spacing:1px;}
+.ap-body{padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:0.7rem;}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;}
+.ap-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.6rem;}
+.ap-label{font-family:var(--font-m);font-size:0.58rem;color:var(--dim);letter-spacing:2px;display:block;margin-bottom:0.2rem;}
+.ap-input{width:100%;background:#0a0a0a;border:1px solid var(--border);color:var(--text);font-family:var(--font-d,Rajdhani,sans-serif);font-size:0.88rem;padding:0.42rem 0.7rem;outline:none;}
+.ap-input:focus{border-color:var(--gold);}
+select.ap-input{cursor:pointer;}
+.ap-ta{resize:none;height:80px;font-family:var(--font-d,Rajdhani,sans-serif);font-size:0.88rem;}
+.ap-msg{display:none;font-family:var(--font-m);font-size:0.65rem;padding:0.38rem 0.6rem;border:1px solid;letter-spacing:1px;margin-top:0.2rem;}
+.ap-msg.ok{color:#22a355;border-color:rgba(34,163,85,0.3);background:rgba(34,163,85,0.06);}
+.ap-msg.err{color:#e53e3e;border-color:rgba(229,62,62,0.3);background:rgba(229,62,62,0.06);}
+.ap-actions{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.recipient-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;}
+.recipient-check{display:flex;align-items:center;gap:0.4rem;font-family:var(--font-m);font-size:0.62rem;color:var(--dim);letter-spacing:1px;cursor:pointer;}
+.selected-ids{font-family:var(--font-m);font-size:0.62rem;color:var(--dim);letter-spacing:1px;padding:0.35rem 0.6rem;background:#0a0a0a;border:1px solid var(--border);min-height:32px;word-break:break-all;}
+</style>
+</head>
+<body>
+
+<!-- ════ LOGIN SCREEN ════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">⚡ E-BLAZE 2K26</div>
+    <div class="login-sub">ADMIN PANEL · EEESA · SVUCE</div>
+    <div id="login-err" class="login-err">⚠️ Invalid secret key. Try again.</div>
+    <label class="login-label">Admin Secret Key</label>
+    <input type="password" class="login-input" id="secret-input" placeholder="Enter your admin secret key" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="login-btn" onclick="doLogin()">⚡ ACCESS ADMIN PANEL</button>
+    <div style="font-family:var(--font-m);font-size:0.58rem;color:var(--dim);text-align:center;margin-top:1rem;letter-spacing:1px;">
+      This page is restricted. Unauthorized access is prohibited.
+    </div>
+  </div>
+</div>
+
+<!-- ════ DASHBOARD ════ -->
+<div id="dashboard">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-title">⚡ E-BLAZE 2K26 — Admin</div>
+    <div class="topbar-right">
+      <div class="topbar-badge" id="last-refresh">Not loaded</div>
+      <button class="btn-sm btn-outline" onclick="loadData()">↺ Refresh</button>
+      <button class="btn-sm btn-gold" onclick="downloadCSV()">⬇ Download CSV</button>
+      <button class="btn-sm" style="background:#22a355;color:#fff;" onclick="openSpotReg()">+ Spot Register</button>
+      <button class="btn-sm" style="background:#4fa3e0;color:#fff;" onclick="openBulkEmail()">✉ Bulk Email</button>
+      <button class="btn-sm btn-red" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+
+    <!-- ── Spot Registration Panel ── -->
+    <div class="admin-panel" id="spot-reg-panel">
+      <div class="ap-header">
+        <div class="ap-title green">📋 SPOT / MANUAL REGISTRATION</div>
+        <button class="ap-close" onclick="closeSpotReg()">✕ Close</button>
+      </div>
+      <div class="ap-body">
+        <div style="font-family:var(--font-m);font-size:0.62rem;color:var(--dim);line-height:1.8;padding:0.5rem 0.8rem;background:rgba(34,163,85,0.04);border:1px solid rgba(34,163,85,0.15);">
+          📋 Register a participant manually (on-spot cash payment). A permanent EB26-XXXX ID is assigned immediately and a confirmation email is sent automatically.
+        </div>
+        <div class="ap-grid">
+          <div><label class="ap-label">FULL NAME *</label><input type="text" class="ap-input" id="sp-name" placeholder="Participant's full name"/></div>
+          <div><label class="ap-label">EMAIL *</label><input type="email" class="ap-input" id="sp-email" placeholder="valid@email.com"/></div>
+        </div>
+        <div class="ap-grid">
+          <div><label class="ap-label">PHONE *</label><input type="text" class="ap-input" id="sp-phone" placeholder="10-digit mobile" maxlength="10"/></div>
+          <div><label class="ap-label">ROLL NUMBER</label><input type="text" class="ap-input" id="sp-roll" placeholder="College roll number"/></div>
+        </div>
+        <div class="ap-grid">
+          <div><label class="ap-label">COLLEGE *</label><input type="text" class="ap-input" id="sp-college" placeholder="College name"/></div>
+          <div><label class="ap-label">DEPARTMENT</label>
+            <select class="ap-input" id="sp-dept">
+              <option value="">Select Department</option>
+              <option>EEE</option><option>ECE</option><option>CSE</option>
+              <option>Mechanical</option><option>Civil</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="ap-grid">
+          <div><label class="ap-label">YEAR OF STUDY</label>
+            <select class="ap-input" id="sp-year">
+              <option value="">Select Year</option>
+              <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+            </select>
+          </div>
+          <div><label class="ap-label">GENDER</label>
+            <select class="ap-input" id="sp-gender">
+              <option value="">Prefer not to say</option>
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="ap-grid">
+          <div><label class="ap-label">PASS TYPE *</label>
+            <select class="ap-input" id="sp-pass">
+              <option value="">Select Pass</option>
+              <option value="spark">The Spark (₹349)</option>
+              <option value="pulse">The Pulse (₹399)</option>
+              <option value="surge">The Surge (₹499)</option>
+            </select>
+          </div>
+          <div><label class="ap-label">ACCOMMODATION</label>
+            <select class="ap-input" id="sp-accom">
+              <option value="no">No — not required</option>
+              <option value="yes">Yes — needs accommodation</option>
+            </select>
+          </div>
+        </div>
+        <div><label class="ap-label">EVENTS (comma-separated, e.g. Tech Hunt, E-Sports)</label>
+          <input type="text" class="ap-input" id="sp-events" placeholder="e.g. Tech Hunt, Circuit Mania, E-Sports"/>
+        </div>
+        <div><label class="ap-label">WORKSHOPS (comma-separated, IDs: pcb, rps, iot)</label>
+          <input type="text" class="ap-input" id="sp-workshops" placeholder="e.g. pcb, rps"/>
+        </div>
+        <div><label class="ap-label">TRANSACTION REF / CASH NOTE</label>
+          <input type="text" class="ap-input" id="sp-txn" placeholder="e.g. SPOT-CASH or UTR number if paid online"/>
+        </div>
+        <div class="ap-msg" id="sp-msg"></div>
+        <div class="ap-actions">
+          <button class="btn-sm" style="background:#22a355;color:#fff;padding:0.45rem 1.2rem" onclick="doSpotRegister()">📋 Register Now</button>
+          <button class="btn-sm btn-outline" onclick="clearSpotForm()" style="padding:0.45rem 1rem">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Bulk Email Panel ── -->
+    <div class="admin-panel" id="bulk-email-panel">
+      <div class="ap-header">
+        <div class="ap-title blue">✉ SEND EMAIL TO PARTICIPANTS</div>
+        <button class="ap-close" onclick="closeBulkEmail()">✕ Close</button>
+      </div>
+      <div class="ap-body">
+        <div class="recipient-row">
+          <label class="recipient-check"><input type="radio" name="email-target" id="et-all" value="all" checked onchange="toggleRecipientMode()"/> All confirmed participants</label>
+          <label class="recipient-check"><input type="radio" name="email-target" id="et-selected" value="selected" onchange="toggleRecipientMode()"/> Specific IDs only</label>
+        </div>
+        <div id="specific-ids-wrap" style="display:none;">
+          <label class="ap-label">REGISTRATION IDs (comma-separated)</label>
+          <div class="selected-ids" id="selected-ids-display">None selected — click participants in the table below to select them, or type IDs manually.</div>
+          <input type="text" class="ap-input" id="manual-ids" placeholder="e.g. EB26-0001, EB26-0002, EB26-0005" style="margin-top:0.4rem"/>
+        </div>
+        <div><label class="ap-label">EMAIL SUBJECT *</label>
+          <input type="text" class="ap-input" id="em-subject" placeholder="e.g. E-Blaze 2K26 — Important Notice"/>
+        </div>
+        <div><label class="ap-label">MESSAGE BODY *</label>
+          <textarea class="ap-input ap-ta" id="em-body" style="height:120px" placeholder="Write your message here. Each participant's name will be personalised automatically (Dear [Name],)."></textarea>
+        </div>
+        <div class="ap-msg" id="em-msg"></div>
+        <div class="ap-actions">
+          <button class="btn-sm" style="background:#4fa3e0;color:#fff;padding:0.45rem 1.2rem" onclick="doSendEmail()">✉ Send Email</button>
+          <button class="btn-sm btn-outline" onclick="clearEmailForm()" style="padding:0.45rem 1rem">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="stat-total">—</div>
+        <div class="stat-label">Total Registered</div>
+      </div>
+      <div class="stat-box green">
+        <div class="stat-num" id="stat-paid">—</div>
+        <div class="stat-label">Confirmed (Paid)</div>
+      </div>
+      <div class="stat-box red">
+        <div class="stat-num" id="stat-pending">—</div>
+        <div class="stat-label">Pending Payment</div>
+      </div>
+      <div class="stat-box blue">
+        <div class="stat-num" id="stat-revenue">—</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-box purple">
+        <div class="stat-num" id="stat-accom">—</div>
+        <div class="stat-label">With Accommodation</div>
+      </div>
+    </div>
+
+    <!-- Toolbar — Row 1 -->
+    <div class="toolbar">
+      <input type="text" class="search-box" id="search-input" placeholder="🔍  Search by name, email, ID, roll no, college..." oninput="applyFilters()"/>
+      <select class="filter-select" id="filter-status" onchange="applyFilters()">
+        <option value="all">All Status</option>
+        <option value="paid">Paid Only</option>
+        <option value="pending">Pending Only</option>
+      </select>
+      <select class="filter-select" id="filter-pass" onchange="applyFilters()">
+        <option value="all">All Passes</option>
+        <option value="spark">The Spark (₹349)</option>
+        <option value="pulse">The Pulse (₹399)</option>
+        <option value="surge">The Surge (₹499)</option>
+      </select>
+      <select class="filter-select" id="filter-gender" onchange="applyFilters()">
+        <option value="all">All Genders</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <div class="refresh-hint" id="result-count">0 records</div>
+    </div>
+    <!-- Toolbar — Row 2 -->
+    <div class="toolbar" style="margin-top:0.5rem;">
+      <select class="filter-select" id="filter-accom" onchange="applyFilters()">
+        <option value="all">All Accommodation</option>
+        <option value="yes">Needs Accommodation</option>
+        <option value="no">No Accommodation</option>
+      </select>
+      <select class="filter-select" id="filter-dept" onchange="applyFilters()">
+        <option value="all">All Departments</option>
+        <option>EEE</option><option>ECE</option><option>CSE</option>
+        <option>Mechanical</option><option>Civil</option><option>Other</option>
+      </select>
+      <select class="filter-select" id="filter-year" onchange="applyFilters()">
+        <option value="all">All Years</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+      </select>
+      <select class="filter-select" id="filter-event" onchange="applyFilters()">
+        <option value="all">All Events</option>
+        <option value="Tech Hunt">Tech Hunt</option>
+        <option value="Circuit Mania">Circuit Mania</option>
+        <option value="Project Expo">Project Expo</option>
+        <option value="Code Craft Fusion">Code Craft Fusion</option>
+        <option value="Ideathon">Ideathon</option>
+        <option value="Paper Presentation">Paper Presentation</option>
+        <option value="Know Your Branch">Know Your Branch</option>
+        <option value="E-Sports">E-Sports</option>
+        <option value="Show Your Talent">Show Your Talent</option>
+        <option value="Fun Events">Fun Events</option>
+      </select>
+      <select class="filter-select" id="filter-workshop" onchange="applyFilters()">
+        <option value="all">All Workshops</option>
+        <option value="pcb">PCB Design</option>
+        <option value="rps">RPS Design</option>
+        <option value="iot">IoT Bootcamp</option>
+      </select>
+      <button class="btn-sm btn-outline" onclick="clearFilters()" style="white-space:nowrap;">✕ Clear Filters</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table id="reg-table">
+        <thead>
+          <tr>
+            <th onclick="sortBy('registrationId')" data-col="registrationId">Reg ID <span class="sort-arrow">↕</span></th>
+            <th onclick="sortBy('name')" data-col="name">Name <span class="sort-arrow">↕</span></th>
+            <th onclick="sortBy('email')" data-col="email">Email <span class="sort-arrow">↕</span></th>
+            <th>Phone</th>
+            <th onclick="sortBy('college')" data-col="college">College <span class="sort-arrow">↕</span></th>
+            <th>Dept</th>
+            <th>Year</th>
+            <th onclick="sortBy('totalFee')" data-col="totalFee">Fee <span class="sort-arrow">↕</span></th>
+            <th>Workshops</th>
+            <th>Accom</th>
+            <th onclick="sortBy('paymentStatus')" data-col="paymentStatus">Status <span class="sort-arrow">↕</span></th>
+            <th onclick="sortBy('gender')" data-col="gender">Gender <span class="sort-arrow">↕</span></th>
+            <th onclick="sortBy('registeredAt')" data-col="registeredAt">Registered <span class="sort-arrow">↕</span></th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reg-tbody">
+          <tr><td colspan="13" class="no-data">Enter your secret key to load data</td></tr>
+        </tbody>
+      </table>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ DETAIL MODAL ════ -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Participant Details</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+// ── Config ──────────────────────────────────────────────────
+var API         = window.location.origin;
+var SECRET_KEY  = '';
+var ALL_DATA    = [];
+var FILTERED    = [];
+var SORT_COL    = 'registeredAt';
+var SORT_DIR    = -1; // -1 = desc, 1 = asc
+var PAGE        = 1;
+var PAGE_SIZE   = 20;
+
+// ── Login ────────────────────────────────────────────────────
+window.doLogin = function(){
+  var val = document.getElementById('secret-input').value.trim();
+  if(!val){ showLoginErr('Please enter your admin secret key.'); return; }
+  var btn = document.querySelector('.login-btn');
+  btn.textContent = '⏳ Verifying...'; btn.disabled = true;
+  fetch(API+'/api/admin/registrations?secret='+encodeURIComponent(val))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d.success){
+        SECRET_KEY = val;
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display    = 'block';
+        processData(d);
+        // Auto-refresh every 30 seconds
+        setInterval(loadData, 30000);
+      } else {
+        showLoginErr('Invalid secret key. Please try again.');
+      }
+    })
+    .catch(function(){
+      showLoginErr('Cannot connect to server. Check that your site is running.');
+    })
+    .finally(function(){
+      btn.textContent = '⚡ ACCESS ADMIN PANEL'; btn.disabled = false;
+    });
+};
+
+function showLoginErr(msg){
+  var e = document.getElementById('login-err');
+  e.textContent = '⚠️ '+msg; e.style.display='block';
+}
+
+// ── Load / refresh data ───────────────────────────────────────
+window.loadData = function(){
+  if(!SECRET_KEY) return;
+  fetch(API+'/api/admin/registrations?secret='+encodeURIComponent(SECRET_KEY))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d.success){
+        processData(d);
+        document.getElementById('last-refresh').textContent =
+          'Refreshed '+new Date().toLocaleTimeString('en-IN');
+      }
+    })
+    .catch(function(){ /* silent fail on refresh */ });
+};
+
+function processData(d){
+  ALL_DATA = d.registrations || [];
+  updateStats(d.summary || {}, d.registrations);
+  applyFilters();
+  document.getElementById('last-refresh').textContent =
+    'Loaded '+new Date().toLocaleTimeString('en-IN');
+}
+
+function updateStats(summary, regs){
+  document.getElementById('stat-total').textContent   = summary.total   || ALL_DATA.length;
+  document.getElementById('stat-paid').textContent    = summary.paid    || ALL_DATA.filter(function(r){return r.paymentStatus==='paid';}).length;
+  document.getElementById('stat-pending').textContent = summary.pending || ALL_DATA.filter(function(r){return r.paymentStatus!=='paid';}).length;
+  var rev = summary.totalRevenue || ALL_DATA.filter(function(r){return r.paymentStatus==='paid';}).reduce(function(s,r){return s+(r.totalFee||0);},0);
+  document.getElementById('stat-revenue').textContent = '₹'+rev.toLocaleString('en-IN');
+  var accom = ALL_DATA.filter(function(r){return r.accommodation==='yes';}).length;
+  document.getElementById('stat-accom').textContent = accom;
+}
+
+// ── Filter + Search ──────────────────────────────────────────
+window.applyFilters = function(){
+  var q        = (document.getElementById('search-input').value||'').toLowerCase();
+  var status   = document.getElementById('filter-status').value;
+  var accom    = document.getElementById('filter-accom').value;
+  var dept     = document.getElementById('filter-dept').value;
+  var pass     = document.getElementById('filter-pass').value;
+  var gender   = document.getElementById('filter-gender').value;
+  var year     = document.getElementById('filter-year').value;
+  var event    = document.getElementById('filter-event').value;
+  var workshop = document.getElementById('filter-workshop').value;
+
+  FILTERED = ALL_DATA.filter(function(r){
+    if(status   !== 'all' && r.paymentStatus !== status)            return false;
+    if(accom    !== 'all' && r.accommodation !== accom)             return false;
+    if(dept     !== 'all' && (r.department||'') !== dept)           return false;
+    if(pass     !== 'all' && (r.passType||'') !== pass)             return false;
+    if(gender   !== 'all' && (r.gender||'') !== gender)             return false;
+    if(year     !== 'all' && (r.yearOfStudy||'') !== year)          return false;
+    if(event    !== 'all' && !(r.events||[]).includes(event))       return false;
+    if(workshop !== 'all' && !(r.workshops||[]).includes(workshop)) return false;
+    if(q){
+      var haystack = [r.registrationId,r.name,r.email,r.phone,r.college,r.rollNumber,r.passType,r.gender].join(' ').toLowerCase();
+      if(haystack.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+
+  sortData();
+};
+
+window.clearFilters = function(){
+  ['search-input'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+  ['filter-status','filter-accom','filter-dept','filter-pass','filter-gender','filter-year','filter-event','filter-workshop'].forEach(function(id){
+    var e=document.getElementById(id); if(e) e.value='all';
+  });
+  applyFilters();
+};
+
+// ── Sort ─────────────────────────────────────────────────────
+window.sortBy = function(col){
+  if(SORT_COL === col){ SORT_DIR *= -1; } else { SORT_COL = col; SORT_DIR = -1; }
+  document.querySelectorAll('th').forEach(function(th){
+    th.classList.toggle('sorted', th.getAttribute('data-col') === col);
+    if(th.getAttribute('data-col') === col){
+      th.querySelector('.sort-arrow').textContent = SORT_DIR === -1 ? '↓' : '↑';
+    } else {
+      var sa = th.querySelector('.sort-arrow');
+      if(sa) sa.textContent = '↕';
+    }
+  });
+  sortData();
+};
+
+function sortData(){
+  FILTERED.sort(function(a,b){
+    var av = a[SORT_COL]||'', bv = b[SORT_COL]||'';
+    if(typeof av === 'number') return SORT_DIR*(av-bv);
+    return SORT_DIR * String(av).localeCompare(String(bv));
+  });
+  PAGE = 1;
+  renderTable();
+}
+
+// ── Render table ─────────────────────────────────────────────
+// smartDate: handles both old ISO strings (UTC) and new IST strings gracefully
+function smartDate(val) {
+  if(!val || val === '—') return '—';
+  var s = String(val);
+  // Already an IST string (contains 'IST')
+  if(s.indexOf('IST') !== -1) return s;
+  // ISO/UTC string — convert to IST for display
+  var d = new Date(s);
+  if(isNaN(d.getTime())) return s; // can't parse — show as-is
+  return d.toLocaleString('en-IN', {
+    timeZone:'Asia/Kolkata',
+    day:'2-digit', month:'2-digit', year:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true
+  }) + ' IST';
+}
+
+function smartDateShort(val) {
+  if(!val || val === '—') return '—';
+  var s = String(val);
+  if(s.indexOf('IST') !== -1) return s.split(',')[0]; // just date part
+  var d = new Date(s);
+  if(isNaN(d.getTime())) return s.split('T')[0] || s;
+  return d.toLocaleDateString('en-IN', {
+    timeZone:'Asia/Kolkata', day:'2-digit', month:'short', year:'2-digit'
+  });
+}
+
+function renderTable(){
+  var tbody  = document.getElementById('reg-tbody');
+  var total  = FILTERED.length;
+  var start  = (PAGE-1)*PAGE_SIZE;
+  var end    = Math.min(start+PAGE_SIZE, total);
+  var page   = FILTERED.slice(start, end);
+
+  document.getElementById('result-count').textContent = total + ' record'+(total===1?'':'s');
+
+  if(total === 0){
+    tbody.innerHTML = '<tr><td colspan="13" class="no-data">No registrations found</td></tr>';
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  var rows = page.map(function(r){
+    var ws = (r.workshops||[]).join(', ').toUpperCase() || '—';
+    var dt = smartDateShort(r.registeredAt);
+    return '<tr>'+
+      '<td><span class="reg-id">'+esc(r.registrationId)+'</span></td>'+
+      '<td>'+esc(r.name)+'</td>'+
+      '<td style="font-size:0.78rem">'+esc(r.email)+'</td>'+
+      '<td>'+esc(r.phone||'—')+'</td>'+
+      '<td class="wrap" style="max-width:140px">'+esc(r.college||'—')+'</td>'+
+      '<td>'+esc(r.department||'—')+'</td>'+
+      '<td>'+esc(r.yearOfStudy||'—')+'</td>'+
+      '<td>'+esc(r.gender||'—')+'</td>'+
+      '<td style="color:var(--gold);font-weight:700">₹'+esc(r.totalFee)+'</td>'+
+      '<td style="font-size:0.78rem">'+esc(ws)+'</td>'+
+      '<td>'+(r.accommodation==='yes'?'<span style="color:var(--green)">✔ Yes</span>':'No')+'</td>'+
+      '<td><span class="badge '+(r.paymentStatus==='paid'?'badge-paid':'badge-pending')+'">'+(r.paymentStatus==='paid'?'PAID':'PENDING')+'</span></td>'+
+      '<td style="font-size:0.78rem">'+dt+'</td>'+
+      '<td><button class="btn-sm btn-outline" onclick="showDetail(\''+esc(r.registrationId)+'\')">View</button></td>'+
+    '</tr>';
+  }).join('');
+  tbody.innerHTML = rows;
+
+  // Pagination
+  renderPagination(total);
+}
+
+function renderPagination(total){
+  var pages = Math.ceil(total/PAGE_SIZE);
+  if(pages <= 1){ document.getElementById('pagination').innerHTML=''; return; }
+  var html = '';
+  if(PAGE > 1) html += '<button class="page-btn" onclick="goPage('+(PAGE-1)+')">← Prev</button>';
+  for(var i=1;i<=pages;i++){
+    if(i===1||i===pages||Math.abs(i-PAGE)<=2){
+      html += '<button class="page-btn'+(i===PAGE?' active':'')+'" onclick="goPage('+i+')">'+i+'</button>';
+    } else if(Math.abs(i-PAGE)===3){
+      html += '<span style="color:var(--dim);padding:0 4px">…</span>';
+    }
+  }
+  if(PAGE < pages) html += '<button class="page-btn" onclick="goPage('+(PAGE+1)+')">Next →</button>';
+  html += '<span class="page-info">Page '+PAGE+' of '+pages+' · '+total+' total</span>';
+  document.getElementById('pagination').innerHTML = html;
+}
+
+window.goPage = function(n){ PAGE=n; renderTable(); };
+
+// ── Detail modal ─────────────────────────────────────────────
+window.showDetail = function(id){
+  var r = ALL_DATA.find(function(x){ return x.registrationId===id; });
+  if(!r) return;
+
+  document.getElementById('modal-title').textContent = r.registrationId + ' \u2014 ' + r.name;
+
+  var evts   = r.events||[];
+  var evList = Array.isArray(evts) ? evts.map(function(e,i){ return (i+1)+'. '+e; }).join('<br>') : String(evts);
+  var passMap= {spark:'The Spark',pulse:'The Pulse',surge:'The Surge'};
+  var passDisplay = passMap[r.passType]||r.passType||'\u2014';
+
+  var rows = [
+    ['Registration ID', '<span style="color:var(--gold);font-family:var(--font-m);font-size:1rem;font-weight:700">'+esc(r.registrationId)+'</span>'],
+    ['Pass',            '<span style="color:var(--gold);font-weight:700">'+esc(passDisplay)+'</span>'],
+    ['Payment Status',  r.paymentStatus==='paid' ? '<span class="badge badge-paid">PAID \u2713</span>' : '<span class="badge badge-pending">PENDING</span>'],
+    ['Name',            esc(r.name)],
+    ['Roll Number',     esc(r.rollNumber||'\u2014')],
+    ['Email',           '<a href="mailto:'+esc(r.email)+'" style="color:var(--gold)">'+esc(r.email)+'</a>'],
+    ['Phone',           esc(r.phone||'\u2014')],
+    ['Gender',          esc(r.gender||'\u2014')],
+    ['College',         esc(r.college||'\u2014')],
+    ['Department',      esc(r.department||'\u2014')],
+    ['Year of Study',   esc(r.yearOfStudy||'\u2014')],
+    ['Accommodation',   r.accommodation==='yes' ? '<span style="color:var(--green)">\u2714 Yes \u2014 requested</span>' : 'No'],
+    ['Event Preferences', evList||'General Entry'],
+    ['Workshops',       (r.workshops||[]).map(function(w){return w.toUpperCase();}).join(', ')||'None'],
+    ['Total Fee',       '<span style="color:var(--gold);font-size:1.1rem;font-weight:900">\u20B9'+esc(r.totalFee)+'</span>'],
+    ['Transaction Ref', esc(r.transactionRef||'\u2014')],
+    ['Heard Via',       esc(r.heardVia||'\u2014')],
+    ['Registered At',   smartDate(r.registeredAt)],
+    ['Payment At',      smartDate(r.paidAt)],
+  ];
+
+  var body = document.getElementById('modal-body');
+  body.innerHTML = rows.map(function(row){
+    return '<div class="detail-row"><div class="detail-key">'+row[0]+'</div><div class="detail-val">'+row[1]+'</div></div>';
+  }).join('');
+
+  // ── Edit Section ──────────────────────────────────────────
+  var editDiv = document.createElement('div');
+  editDiv.style.cssText = 'margin-top:1.2rem;padding:1rem 1.2rem;background:rgba(245,197,24,0.04);border:1px solid rgba(245,197,24,0.2);';
+
+  var editTitle = document.createElement('div');
+  editTitle.style.cssText = 'font-family:var(--font-m);font-size:0.62rem;color:var(--gold);letter-spacing:2px;margin-bottom:0.6rem;';
+  editTitle.textContent = '✏️  EDIT PARTICIPANT DETAILS';
+  editDiv.appendChild(editTitle);
+
+  var editInfo = document.createElement('div');
+  editInfo.style.cssText = 'font-family:var(--font-b);font-size:0.82rem;color:#8a7d60;margin-bottom:0.8rem;line-height:1.6;';
+  editInfo.textContent = 'Correct any wrong details below. After saving, a fresh confirmation email with the updated QR entry pass will be resent to the participant automatically.';
+  editDiv.appendChild(editInfo);
+
+  // Helper to create a labelled input row
+  function makeField(labelText, fieldId, currentVal, inputType) {
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;flex-direction:column;gap:0.2rem;margin-bottom:0.55rem;';
+    var lbl = document.createElement('label');
+    lbl.style.cssText = 'font-family:var(--font-m);font-size:0.58rem;color:#8a7d60;letter-spacing:1.5px;';
+    lbl.textContent = labelText;
+    var inp = document.createElement('input');
+    inp.type = inputType || 'text';
+    inp.id = fieldId;
+    inp.value = currentVal || '';
+    inp.style.cssText = 'background:#111;border:1px solid rgba(245,197,24,0.2);color:#e8dfc8;font-family:var(--font-b);font-size:0.9rem;padding:0.45rem 0.7rem;outline:none;width:100%;box-sizing:border-box;';
+    inp.addEventListener('focus',function(){ this.style.borderColor='var(--gold)'; });
+    inp.addEventListener('blur', function(){ this.style.borderColor='rgba(245,197,24,0.2)'; });
+    wrap.appendChild(lbl);
+    wrap.appendChild(inp);
+    return wrap;
+  }
+
+  // Two-column grid for fields
+  var grid = document.createElement('div');
+  grid.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;';
+  grid.appendChild(makeField('NAME',        'edit-name',       r.name));
+  grid.appendChild(makeField('EMAIL',       'edit-email',      r.email, 'email'));
+  grid.appendChild(makeField('PHONE',       'edit-phone',      r.phone, 'tel'));
+  grid.appendChild(makeField('ROLL NUMBER', 'edit-roll',       r.rollNumber));
+  grid.appendChild(makeField('COLLEGE',     'edit-college',    r.college));
+  grid.appendChild(makeField('DEPARTMENT',  'edit-dept',       r.department));
+
+  // Gender — dropdown instead of text input
+  var gWrap = document.createElement('div');
+  gWrap.style.cssText = 'display:flex;flex-direction:column;gap:0.2rem;margin-bottom:0.55rem;';
+  var gLbl = document.createElement('label');
+  gLbl.style.cssText = 'font-family:var(--font-m);font-size:0.58rem;color:#8a7d60;letter-spacing:1.5px;';
+  gLbl.textContent = 'GENDER';
+  var gSel = document.createElement('select');
+  gSel.id = 'edit-gender';
+  gSel.style.cssText = 'background:#111;border:1px solid rgba(245,197,24,0.2);color:#e8dfc8;font-family:var(--font-b);font-size:0.9rem;padding:0.45rem 0.7rem;outline:none;width:100%;box-sizing:border-box;';
+  ['','Male','Female','Other'].forEach(function(opt){
+    var o = document.createElement('option');
+    o.value = opt; o.textContent = opt||'Prefer not to say';
+    if((r.gender||'')=== opt) o.selected = true;
+    gSel.appendChild(o);
+  });
+  gWrap.appendChild(gLbl); gWrap.appendChild(gSel);
+  grid.appendChild(gWrap);
+  editDiv.appendChild(grid);
+
+  // Events field
+  var evWrap2=document.createElement('div'); evWrap2.style.cssText='margin-top:0.4rem;';
+  var evLbl2=document.createElement('label'); evLbl2.style.cssText='font-family:var(--font-m);font-size:0.58rem;color:#8a7d60;letter-spacing:1.5px;display:block;margin-bottom:0.25rem;'; evLbl2.textContent='EVENTS (comma-separated)';
+  var evInp2=document.createElement('input'); evInp2.type='text'; evInp2.id='edit-events';
+  evInp2.value=(r.events||[]).join(', '); evInp2.placeholder='e.g. Tech Hunt, E-Sports';
+  evInp2.style.cssText='width:100%;background:#111;border:1px solid rgba(245,197,24,0.2);color:#e8dfc8;font-family:var(--font-b);font-size:0.9rem;padding:0.45rem 0.7rem;outline:none;box-sizing:border-box;';
+  evInp2.addEventListener('focus',function(){this.style.borderColor='var(--gold)';}); evInp2.addEventListener('blur',function(){this.style.borderColor='rgba(245,197,24,0.2)';});
+  evWrap2.appendChild(evLbl2); evWrap2.appendChild(evInp2); editDiv.appendChild(evWrap2);
+
+  // Workshops field
+  var wsWrap2=document.createElement('div'); wsWrap2.style.cssText='margin-top:0.4rem;';
+  var wsLbl2=document.createElement('label'); wsLbl2.style.cssText=evLbl2.style.cssText; wsLbl2.textContent='WORKSHOPS (IDs: pcb, rps, iot — comma-separated)';
+  var wsInp2=document.createElement('input'); wsInp2.type='text'; wsInp2.id='edit-workshops';
+  wsInp2.value=(r.workshops||[]).join(', '); wsInp2.placeholder='e.g. pcb, rps';
+  wsInp2.style.cssText=evInp2.style.cssText;
+  wsInp2.addEventListener('focus',function(){this.style.borderColor='var(--gold)';}); wsInp2.addEventListener('blur',function(){this.style.borderColor='rgba(245,197,24,0.2)';});
+  wsWrap2.appendChild(wsLbl2); wsWrap2.appendChild(wsInp2); editDiv.appendChild(wsWrap2);
+
+  // Pass type + accommodation row
+  var paGrid=document.createElement('div'); paGrid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.4rem;';
+  var passDiv2=document.createElement('div');
+  var passLbl2=document.createElement('label'); passLbl2.style.cssText=evLbl2.style.cssText; passLbl2.textContent='PASS TYPE';
+  var passSel2=document.createElement('select'); passSel2.id='edit-pass';
+  passSel2.style.cssText='width:100%;background:#111;border:1px solid rgba(245,197,24,0.2);color:#e8dfc8;font-family:var(--font-b);font-size:0.9rem;padding:0.45rem 0.7rem;outline:none;cursor:pointer;';
+  [['spark','The Spark (₹349)'],['pulse','The Pulse (₹399)'],['surge','The Surge (₹499)']].forEach(function(opt){
+    var o=document.createElement('option'); o.value=opt[0]; o.textContent=opt[1];
+    if(r.passType===opt[0]) o.selected=true; passSel2.appendChild(o);
+  });
+  passDiv2.appendChild(passLbl2); passDiv2.appendChild(passSel2);
+  var accomDiv2=document.createElement('div');
+  var accomLbl2=document.createElement('label'); accomLbl2.style.cssText=evLbl2.style.cssText; accomLbl2.textContent='ACCOMMODATION';
+  var accomSel2=document.createElement('select'); accomSel2.id='edit-accom';
+  accomSel2.style.cssText=passSel2.style.cssText;
+  [['no','No'],['yes','Yes — requested']].forEach(function(opt){
+    var o=document.createElement('option'); o.value=opt[0]; o.textContent=opt[1];
+    if(r.accommodation===opt[0]) o.selected=true; accomSel2.appendChild(o);
+  });
+  accomDiv2.appendChild(accomLbl2); accomDiv2.appendChild(accomSel2);
+  paGrid.appendChild(passDiv2); paGrid.appendChild(accomDiv2); editDiv.appendChild(paGrid);
+
+  var editMsg = document.createElement('div');
+  editMsg.id = 'edit-msg';
+  editMsg.style.cssText = 'display:none;font-family:var(--font-m);font-size:0.68rem;padding:0.4rem 0.7rem;margin-top:0.5rem;letter-spacing:1px;';
+  editDiv.appendChild(editMsg);
+
+  var saveBtn = document.createElement('button');
+  var editRegId = r.registrationId;
+  saveBtn.textContent = '💾  SAVE CHANGES & RESEND CONFIRMATION EMAIL';
+  saveBtn.style.cssText = 'margin-top:0.7rem;font-family:var(--font-m);font-size:0.68rem;letter-spacing:1.5px;color:#000;background:var(--gold);border:none;padding:0.55rem 1.2rem;cursor:pointer;display:block;width:100%;';
+  saveBtn.addEventListener('mouseover', function(){ this.style.background='#ffe066'; });
+  saveBtn.addEventListener('mouseout',  function(){ this.style.background='var(--gold)'; });
+  saveBtn.addEventListener('click', function(){
+    doEdit(editRegId, saveBtn, editMsg);
+  });
+  editDiv.appendChild(saveBtn);
+
+  body.appendChild(editDiv);
+
+  // Cancel section built with DOM API — avoids all quote-escaping issues
+  var cancelDiv = document.createElement('div');
+  cancelDiv.style.cssText = 'margin-top:1.2rem;padding:1rem 1.2rem;background:rgba(229,62,62,0.06);border:1px solid rgba(229,62,62,0.25);';
+
+  var t = document.createElement('div');
+  t.style.cssText = 'font-family:var(--font-m);font-size:0.62rem;color:#e53e3e;letter-spacing:2px;margin-bottom:0.5rem;';
+  t.textContent = '\u26A0\uFE0F  CANCEL REGISTRATION';
+  cancelDiv.appendChild(t);
+
+  var info = document.createElement('div');
+  info.style.cssText = 'font-family:var(--font-b);font-size:0.82rem;color:#8a7d60;margin-bottom:0.6rem;line-height:1.6;';
+  info.textContent = 'Permanently removes this registration from all records and sends a cancellation email to the participant.';
+  cancelDiv.appendChild(info);
+
+  var lbl = document.createElement('label');
+  lbl.style.cssText = 'font-family:var(--font-m);font-size:0.6rem;color:#8a7d60;letter-spacing:1.5px;display:block;margin-bottom:0.3rem;';
+  lbl.textContent = 'REASON FOR CANCELLATION';
+  cancelDiv.appendChild(lbl);
+
+  var ta = document.createElement('textarea');
+  ta.id = 'cancel-reason';
+  ta.placeholder = 'e.g. Invalid UTR submitted \u2014 payment not received';
+  ta.style.cssText = 'width:100%;background:#111;border:1px solid rgba(229,62,62,0.3);color:#e8dfc8;font-family:var(--font-b);font-size:0.88rem;padding:0.55rem 0.8rem;resize:none;height:70px;outline:none;box-sizing:border-box;margin-bottom:0.6rem;';
+  cancelDiv.appendChild(ta);
+
+  var regId = r.registrationId;
+  var regName = r.name;
+  var btn = document.createElement('button');
+  btn.textContent = '\uD83D\uDEAB  CANCEL THIS REGISTRATION';
+  btn.style.cssText = 'font-family:var(--font-m);font-size:0.7rem;letter-spacing:1.5px;color:#fff;background:#e53e3e;border:none;padding:0.55rem 1.2rem;cursor:pointer;display:block;';
+  btn.addEventListener('mouseover', function(){ this.style.background='#c53030'; });
+  btn.addEventListener('mouseout',  function(){ this.style.background='#e53e3e'; });
+  btn.addEventListener('click',     function(){ doCancel(regId, regName); });
+  cancelDiv.appendChild(btn);
+
+  body.appendChild(cancelDiv);
+  document.getElementById('modal').classList.add('open');
+};
+
+
+// ── Spot Registration ─────────────────────────────────────
+window.openSpotReg   = function(){ document.getElementById('spot-reg-panel').classList.add('open'); document.getElementById('spot-reg-panel').scrollIntoView({behavior:'smooth',block:'start'}); };
+window.closeSpotReg  = function(){ document.getElementById('spot-reg-panel').classList.remove('open'); };
+window.clearSpotForm = function(){
+  ['sp-name','sp-email','sp-phone','sp-roll','sp-college','sp-events','sp-workshops','sp-txn'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+  ['sp-dept','sp-year','sp-gender','sp-pass','sp-accom'].forEach(function(id){ var e=document.getElementById(id); if(e) e.selectedIndex=0; });
+  var m=document.getElementById('sp-msg'); if(m) m.style.display='none';
+};
+window.doSpotRegister = function(){
+  var msg  = document.getElementById('sp-msg');
+  var name = document.getElementById('sp-name')?.value.trim();
+  var email= document.getElementById('sp-email')?.value.trim();
+  var phone= document.getElementById('sp-phone')?.value.trim();
+  var college=document.getElementById('sp-college')?.value.trim();
+  var pass = document.getElementById('sp-pass')?.value;
+  if(!name||!email||!phone||!college||!pass){
+    msg.textContent='Name, email, phone, college and pass type are required.'; msg.className='ap-msg err'; msg.style.display='block'; return;
+  }
+  var evRaw=document.getElementById('sp-events')?.value||'';
+  var wsRaw=document.getElementById('sp-workshops')?.value||'';
+  var payload={
+    name, email, phone, college,
+    rollNumber: document.getElementById('sp-roll')?.value.trim()||'',
+    department: document.getElementById('sp-dept')?.value||'',
+    yearOfStudy:document.getElementById('sp-year')?.value||'',
+    gender:     document.getElementById('sp-gender')?.value||'',
+    passType:   pass,
+    accommodation:document.getElementById('sp-accom')?.value||'no',
+    events:   evRaw.split(',').map(s=>s.trim()).filter(Boolean),
+    workshops:wsRaw.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),
+    transactionRef:document.getElementById('sp-txn')?.value.trim()||'SPOT-CASH',
+  };
+  msg.textContent='⏳ Registering...'; msg.className='ap-msg ok'; msg.style.display='block';
+  fetch(API+'/api/portal/spot-register',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({secret:SECRET_KEY},payload)),
+  })
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(d.success){
+      msg.textContent='✅ Registered as '+d.registrationId+'. Confirmation email sent.'; msg.className='ap-msg ok';
+      clearSpotForm();
+      loadData();
+    } else {
+      msg.textContent='❌ '+(d.message||'Failed'); msg.className='ap-msg err';
+    }
+  })
+  .catch(function(){ msg.textContent='❌ Network error'; msg.className='ap-msg err'; });
+};
+
+// ── Bulk Email ────────────────────────────────────────────
+window.openBulkEmail   = function(){ document.getElementById('bulk-email-panel').classList.add('open'); document.getElementById('bulk-email-panel').scrollIntoView({behavior:'smooth',block:'start'}); };
+window.closeBulkEmail  = function(){ document.getElementById('bulk-email-panel').classList.remove('open'); };
+window.clearEmailForm  = function(){
+  ['em-subject','em-body','manual-ids'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+  document.getElementById('et-all').checked=true;
+  document.getElementById('specific-ids-wrap').style.display='none';
+  var m=document.getElementById('em-msg'); if(m) m.style.display='none';
+};
+window.toggleRecipientMode = function(){
+  var mode = document.querySelector('input[name="email-target"]:checked')?.value||'all';
+  document.getElementById('specific-ids-wrap').style.display = mode==='selected'?'block':'none';
+};
+window.doSendEmail = function(){
+  var msg     = document.getElementById('em-msg');
+  var subject = document.getElementById('em-subject')?.value.trim();
+  var body    = document.getElementById('em-body')?.value.trim();
+  var mode    = document.querySelector('input[name="email-target"]:checked')?.value||'all';
+  if(!subject||!body){ msg.textContent='Subject and message body are required.'; msg.className='ap-msg err'; msg.style.display='block'; return; }
+  var targetAll = (mode==='all');
+  var targetIds = [];
+  if(!targetAll){
+    var manual=document.getElementById('manual-ids')?.value||'';
+    targetIds=manual.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
+    if(targetIds.length===0){ msg.textContent='Enter at least one Registration ID.'; msg.className='ap-msg err'; msg.style.display='block'; return; }
+  }
+  msg.textContent='⏳ Sending emails...'; msg.className='ap-msg ok'; msg.style.display='block';
+  fetch(API+'/api/portal/send-email',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({secret:SECRET_KEY, subject, body, targetAll, targetIds}),
+  })
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(d.success){ msg.textContent='✅ Sent to '+d.sent+' participant(s). Failed: '+d.failed; msg.className='ap-msg ok'; }
+    else { msg.textContent='❌ '+(d.message||'Failed'); msg.className='ap-msg err'; }
+  })
+  .catch(function(){ msg.textContent='❌ Network error'; msg.className='ap-msg err'; });
+};
+
+function doCancel(registrationId, name) {
+  var reason = '';
+  var ta = document.getElementById('cancel-reason');
+  if(ta) reason = ta.value.trim();
+  if(!reason){ alert('Please enter a reason before cancelling.'); return; }
+  if(!confirm('PERMANENTLY CANCEL registration ' + registrationId + ' for ' + name + '?\n\nThis cannot be undone. A cancellation email will be sent to the participant.')){ return; }
+  fetch(API + '/api/admin/cancel', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({registrationId:registrationId, reason:reason, secret:SECRET_KEY}),
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    if(data.success){
+      alert('\u2705 Registration '+registrationId+' cancelled. Email sent to participant.');
+      closeModal();
+      loadData();
+    } else {
+      alert('\u274C Failed: '+(data.message||'Unknown error'));
+    }
+  })
+  .catch(function(){ alert('\u274C Network error. Try again.'); });
+}
+
+function doEdit(registrationId, btn, msgEl) {
+  // Read values from edit inputs
+  var fields = {
+    name:       document.getElementById('edit-name')?.value?.trim(),
+    email:      document.getElementById('edit-email')?.value?.trim(),
+    phone:      document.getElementById('edit-phone')?.value?.trim(),
+    rollNumber: document.getElementById('edit-roll')?.value?.trim(),
+    college:    document.getElementById('edit-college')?.value?.trim(),
+    department: document.getElementById('edit-dept')?.value?.trim(),
+    gender:     document.getElementById('edit-gender')?.value||'',
+  };
+
+  // Basic validation
+  if (!fields.name)  { showEditMsg(msgEl, 'error', 'Name cannot be empty.'); return; }
+  if (!fields.email || fields.email.indexOf('@') === -1) {
+    showEditMsg(msgEl, 'error', 'Please enter a valid email address.'); return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳  Saving & sending email...';
+  btn.style.opacity = '0.65';
+
+  fetch(API + '/api/admin/edit', {
+    method:  'POST',
+    headers: {'Content-Type': 'application/json'},
+    body:    JSON.stringify(Object.assign({ registrationId: registrationId, secret: SECRET_KEY }, fields)),
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    if(data.success){
+      var msg = data.warning ? data.warning : ('✅ Saved! Confirmation email sent to ' + data.email);
+      showEditMsg(msgEl, data.warning ? 'warn' : 'ok', msg);
+      btn.textContent = '💾  SAVE CHANGES & RESEND CONFIRMATION EMAIL';
+      btn.disabled = false; btn.style.opacity = '1';
+      loadData(); // refresh table so updated name/email shows immediately
+    } else {
+      showEditMsg(msgEl, 'error', '\u274C ' + (data.message || 'Save failed.'));
+      btn.textContent = '💾  SAVE CHANGES & RESEND CONFIRMATION EMAIL';
+      btn.disabled = false; btn.style.opacity = '1';
+    }
+  })
+  .catch(function(){
+    showEditMsg(msgEl, 'error', '\u274C Network error. Check connection and try again.');
+    btn.textContent = '💾  SAVE CHANGES & RESEND CONFIRMATION EMAIL';
+    btn.disabled = false; btn.style.opacity = '1';
+  });
+}
+
+function showEditMsg(el, type, text) {
+  if(!el) return;
+  el.textContent = text;
+  el.style.display = 'block';
+  if(type === 'ok')    { el.style.color='#22a355'; el.style.background='rgba(34,163,85,0.08)';    el.style.border='1px solid rgba(34,163,85,0.25)'; }
+  if(type === 'warn')  { el.style.color='#f08030'; el.style.background='rgba(240,128,48,0.08)';   el.style.border='1px solid rgba(240,128,48,0.25)'; }
+  if(type === 'error') { el.style.color='#fc8181'; el.style.background='rgba(252,129,129,0.07)';  el.style.border='1px solid rgba(252,129,129,0.3)'; }
+}
+
+// ── CSV Download ─────────────────────────────────────────────
+window.downloadCSV = function(){
+  if(!SECRET_KEY){ alert('Please log in first.'); return; }
+  window.location.href = API+'/api/admin/export?secret='+encodeURIComponent(SECRET_KEY);
+};
+
+// ── Logout ────────────────────────────────────────────────────
+window.doLogout = function(){
+  if(!confirm('Log out of admin panel?')) return;
+  SECRET_KEY = '';
+  ALL_DATA   = [];
+  document.getElementById('dashboard').style.display    = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('secret-input').value         = '';
+  document.getElementById('login-err').style.display    = 'none';
+};
+
+// ── Close Modal ───────────────────────────────────────────────
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+
+// ── Escape HTML ───────────────────────────────────────────────
+function esc(s){
+  return String(s||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Keyboard shortcuts ────────────────────────────────────────
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') closeModal();
+});
+
+})();
+</script>
+</body>
+</html>
